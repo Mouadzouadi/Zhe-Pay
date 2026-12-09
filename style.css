@@ -1585,3 +1585,12 @@ a.service-card h3 { margin-top: 10px; }
 .page-content li { margin-bottom: 8px; line-height: 1.6; }
 .page-content a:not(.btn) { text-decoration: underline; }
 .page-content .btn { margin: 10px 0 6px; }
+
+/* Mot-clé du titre principal, affiché comme l'ancien badge */
+.hero h1 .hero-kicker {
+    display: table;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: normal;
+}
