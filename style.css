@@ -1594,3 +1594,14 @@ a.service-card h3 { margin-top: 10px; }
     line-height: 1.5;
     letter-spacing: normal;
 }
+
+/* Liens vers les pages de service dans les cartes et sous les titres de section */
+.service-card p a,
+.section-desc a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
