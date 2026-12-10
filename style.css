@@ -1605,3 +1605,5 @@ a.service-card h3 { margin-top: 10px; }
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+.hero-subtitle a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
