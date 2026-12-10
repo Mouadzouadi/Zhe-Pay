@@ -148,6 +148,7 @@
         ]
     }
     </script>
+    <link rel="stylesheet" href="interactif.css">
 </head>
 <body>
 
@@ -544,6 +545,62 @@
         </div>
     </section>
 
+    <section class="services bg-white" id="mois-de-paie" aria-label="Votre mois de paie">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Chaque mois</span>
+                <h2>Votre mois de paie avec ZHE PAY</h2>
+                <p class="section-desc">Touchez une étape pour voir qui fait quoi, et à quel moment.</p>
+            </div>
+            <div class="zp-wrap">
+<div class="zp-legend"><span><i style="background:var(--warning)"></i>Votre part</span><span><i style="background:var(--primary)"></i>Notre part</span></div>
+<ol class="zp-cal">
+  <li class="you"><div class="zp-day"><small>vers le</small>25</div>
+    <button type="button" aria-expanded="true"><strong>Vous envoyez les éléments du mois</strong><span>5 minutes pour vous</span></button>
+    <p class="zp-more">Heures, absences, primes, entrées et sorties : par e-mail, WhatsApp ou depuis votre outil de planning. Rien n'a changé ? Un simple « rien à signaler » suffit.</p></li>
+  <li class="us"><div class="zp-day"><small>sous</small>48 h</div>
+    <button type="button" aria-expanded="false"><strong>Nous calculons et contrôlons</strong><span>Rien à faire pour vous</span></button>
+    <p class="zp-more" hidden>Chaque bulletin est établi selon votre convention collective, puis relu : minima, heures majorées, cotisations, congés.</p></li>
+  <li class="you"><div class="zp-day"><small>puis</small>OK</div>
+    <button type="button" aria-expanded="false"><strong>Vous validez les bulletins</strong><span>Un coup d'œil, un accord</span></button>
+    <p class="zp-more" hidden>Vous recevez les bulletins à relire. Une correction ? Nous la faisons avant tout envoi. Rien ne part sans votre accord.</p></li>
+  <li class="us"><div class="zp-day"><small>fin de</small>mois</div>
+    <button type="button" aria-expanded="false"><strong>Salaires prêts à verser</strong><span>Bulletins et fichier de virement</span></button>
+    <p class="zp-more" hidden>Les bulletins sont remis à vos salariés. Si vous le souhaitez, nous préparons le fichier de virement à importer dans votre banque. Vous seul déclenchez le paiement.</p></li>
+  <li class="us"><div class="zp-day"><small>le 5 ou</small>le 15</div>
+    <button type="button" aria-expanded="false"><strong>DSN déposée</strong><span>Dans le délai légal</span></button>
+    <p class="zp-more" hidden>Nous déposons la déclaration sociale nominative à la date qui s'applique à votre entreprise, et nous vous indiquons les montants qui seront prélevés.</p></li>
+</ol>
+<h3 class="zp-h3">Qui fait quoi</h3>
+<div class="zp-box">
+  <div class="zp-switch" role="tablist">
+    <button type="button" role="tab" aria-selected="true" aria-controls="zpNous">Notre part</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="zpVous">Votre part</button>
+  </div>
+  <div class="zp-pane" id="zpNous" role="tabpanel">
+    <ul>
+      <li>Bulletins de paie, selon votre convention collective</li>
+      <li>DSN mensuelle et signalements (arrêts, fins de contrat)</li>
+      <li>Fichier de virement des salaires</li>
+      <li>DPAE et contrats à chaque embauche</li>
+      <li>Documents de sortie et solde de tout compte</li>
+      <li>Veille : SMIC, taux, grilles de salaires</li>
+    </ul>
+    <p class="zp-small" style="margin-top:12px">Chaque prestation figure sur votre devis, sans surprise sur la facture.</p>
+  </div>
+  <div class="zp-pane you" id="zpVous" role="tabpanel" hidden>
+    <ul>
+      <li>Nous transmettre les éléments du mois</li>
+      <li>Nous prévenir avant une embauche ou un départ</li>
+      <li>Valider les bulletins</li>
+      <li>Déclencher le virement des salaires</li>
+    </ul>
+  </div>
+</div>
+            </div>
+        </div>
+    </section>
+
     <section class="services bg-white" id="espace-client" aria-label="Votre espace client">
         <div class="container">
             <div class="section-header">
@@ -766,6 +823,89 @@
     </section>
 
     <!-- CONTACT / DEVIS -->
+    <section class="services" id="devis-express" aria-label="Devis en 3 questions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Devis express</span>
+                <h2>Votre devis en 3 questions</h2>
+                <p class="section-desc">Trois clics pour décrire votre besoin. Vous recevez un devis gratuit sous 24 h ouvrées.</p>
+            </div>
+            <div class="zp-wrap">
+<form class="zp-box" id="zpDevis" action="https://formspree.io/f/xwvrjdpq" method="POST">
+  <div class="zp-prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="zp-q" data-key="effectif">
+    <span class="zp-qt">1. Combien de salariés avez-vous ?</span>
+    <div class="zp-opts">
+      <button type="button" class="zp-opt" aria-pressed="false">1 à 5</button>
+      <button type="button" class="zp-opt" aria-pressed="false">6 à 10</button>
+      <button type="button" class="zp-opt" aria-pressed="false">11 à 30</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Plus de 30</button>
+    </div>
+    <div class="zp-nav"><span></span><button type="button" class="zp-next" data-go disabled>Suivant</button></div>
+  </div>
+  <div class="zp-q" data-key="secteur" hidden>
+    <span class="zp-qt">2. Dans quel secteur ?</span>
+    <div class="zp-opts">
+      <button type="button" class="zp-opt" aria-pressed="false">Restauration</button>
+      <button type="button" class="zp-opt" aria-pressed="false">BTP</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Transport</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Événementiel</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Commerce</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Autre</button>
+    </div>
+    <div class="zp-nav"><button type="button" class="zp-back">Retour</button><button type="button" class="zp-next" data-go disabled>Suivant</button></div>
+  </div>
+  <div class="zp-q" data-key="besoin" data-multi hidden>
+    <span class="zp-qt">3. De quoi avez-vous besoin ?</span>
+    <p class="zp-small">Plusieurs choix possibles.</p>
+    <div class="zp-opts">
+      <button type="button" class="zp-opt" aria-pressed="false">Bulletins de paie</button>
+      <button type="button" class="zp-opt" aria-pressed="false">DSN</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Fichier de virement</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Contrats et DPAE</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Sorties de salariés</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Audit de ma paie</button>
+    </div>
+    <div class="zp-nav"><button type="button" class="zp-back">Retour</button><button type="button" class="zp-next" data-go disabled>Voir le récapitulatif</button></div>
+  </div>
+  <div class="zp-q" hidden>
+    <span class="zp-qt">Votre demande</span>
+    <div class="zp-sum">
+      <div><span>Salariés</span><strong data-sum="effectif"></strong></div>
+      <div><span>Secteur</span><strong data-sum="secteur"></strong></div>
+      <div><span>Besoins</span><strong data-sum="besoin"></strong></div>
+    </div>
+    <input type="hidden" name="effectif"><input type="hidden" name="secteur"><input type="hidden" name="besoin">
+    <input type="hidden" name="objet" value="Devis en 3 questions">
+    <div class="zp-fields">
+      <input type="text" name="nom" placeholder="Nom et entreprise" required aria-label="Nom et entreprise">
+      <input type="email" name="email" placeholder="E-mail" required aria-label="E-mail">
+      <input type="tel" name="telephone" placeholder="Téléphone" aria-label="Téléphone">
+    </div>
+    <label class="zp-consent"><input type="checkbox" name="consent" required> <span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="politique-confidentialite.html">politique de confidentialité</a>.</span></label>
+    <div class="zp-nav"><button type="button" class="zp-back">Retour</button><button type="submit" class="zp-next">Recevoir mon devis sous 24 h</button></div>
+  </div>
+</form>
+<h3 class="zp-h3">Une question ? Réponse dans la journée</h3>
+<div class="zp-fast">
+  <a class="zp-wa" href="https://wa.me/33769338681" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+  <form class="zp-call" id="zpRappel" action="https://formspree.io/f/xwvrjdpq" method="POST">
+    <strong>Ou laissez votre numéro, nous vous rappelons</strong>
+    <div class="zp-opts">
+      <button type="button" class="zp-opt" aria-pressed="false">Matin</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Midi</button>
+      <button type="button" class="zp-opt" aria-pressed="false">Après 17 h</button>
+    </div>
+    <input type="hidden" name="moment"><input type="hidden" name="objet" value="Demande de rappel">
+    <input type="tel" name="telephone" placeholder="Votre numéro" required aria-label="Votre numéro">
+    <button type="submit" class="zp-next">Être rappelé</button>
+    <p class="zp-small" style="color:rgba(255,255,255,.75);margin-top:10px">Votre numéro sert uniquement à vous rappeler.</p>
+  </form>
+</div>
+            </div>
+        </div>
+    </section>
+
     <section class="contact" id="contact" aria-label="Demande de devis">
         <div class="container">
             <div class="contact-grid">
@@ -946,6 +1086,7 @@
     <!-- WhatsApp : remplacer le numéro par votre ligne professionnelle (format 33XXXXXXXXX, sans +) -->
     <a href="https://wa.me/33769338681" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">WhatsApp</a>
     <script src="script.js"></script>
+    <script src="interactif.js" defer></script>
     <!-- Surreal CMS -->
 </body>
 </html>

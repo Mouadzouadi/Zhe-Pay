@@ -1,0 +1,65 @@
+/* Blocs interactifs ZHE PAY */
+.zp-wrap { max-width: 760px; margin: 0 auto; }
+.zp-box { background: #fff; border-radius: 6px 22px 22px 22px; padding: 24px; margin: 0 0 22px; border-left: 5px solid var(--primary); box-shadow: 0 4px 14px rgba(43,62,86,.07); }
+.zp-box h3 { color: var(--primary); font-size: 1.15rem; margin: 0 0 6px; }
+.zp-box > p { color: var(--gray); margin: 0 0 14px; }
+.zp-small { font-size: .84rem; color: var(--gray); }
+/* devis en 3 questions */
+.zp-prog { display: flex; gap: 6px; margin-bottom: 18px; }
+.zp-prog span { flex: 1; height: 6px; border-radius: 3px; background: #e6e3da; }
+.zp-prog span.on { background: var(--warning); }
+.zp-q[hidden] { display: none; }
+.zp-q legend, .zp-qt { font-weight: 700; color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; display: block; }
+.zp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.zp-opt { border: 1.5px solid rgba(43,62,86,.2); background: var(--gray-bg); color: var(--primary); border-radius: 12px; padding: 14px 12px; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.zp-opt[aria-pressed=true] { background: var(--primary); color: #fff; border-color: var(--primary); }
+.zp-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+.zp-back { background: none; border: 0; color: var(--gray); font: inherit; text-decoration: underline; cursor: pointer; }
+.zp-next { border: 0; background: var(--primary); color: #fff; border-radius: 10px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; }
+.zp-next[disabled] { opacity: .35; cursor: default; }
+.zp-sum { background: var(--primary-bg); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+.zp-sum div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.zp-sum strong { color: var(--primary); text-align: right; }
+.zp-fields input { width: 100%; border: 1.5px solid rgba(43,62,86,.2); border-radius: 10px; padding: 12px 14px; font: inherit; margin-bottom: 10px; background: #fff; color: var(--primary); }
+.zp-consent { font-size: .82rem; display: flex; gap: 8px; align-items: flex-start; color: var(--gray); margin: 4px 0 12px; }
+/* calendrier du mois */
+.zp-cal { list-style: none; margin: 0; padding: 0; position: relative; }
+.zp-cal::before { content: ""; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: rgba(43,62,86,.18); }
+.zp-cal li { position: relative; padding: 0 0 14px 70px; }
+.zp-cal li:last-child { padding-bottom: 0; }
+.zp-day { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 12px; background: #fff; border: 2px solid var(--primary); color: var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; line-height: 1.05; font-size: .95rem; }
+.zp-day small { font-weight: 600; font-size: .62rem; text-transform: uppercase; letter-spacing: .04em; }
+.zp-cal li.you .zp-day { background: var(--warning); border-color: var(--warning); color: #fff; }
+.zp-cal li.us .zp-day { background: var(--primary); color: #fff; }
+.zp-cal button { width: 100%; text-align: left; border: 0; background: #fff; border-radius: 12px; padding: 12px 14px; font: inherit; cursor: pointer; box-shadow: 0 2px 8px rgba(43,62,86,.07); color: var(--primary); min-height: 56px; }
+.zp-cal button strong { display: block; }
+.zp-cal button span { font-size: .8rem; font-weight: 600; color: var(--gray); }
+.zp-cal button[aria-expanded=true] { box-shadow: 0 0 0 2px var(--primary); }
+.zp-cal .zp-more { margin: 8px 0 0; padding: 0 4px; color: var(--dark-3); font-size: .93rem; }
+.zp-cal .zp-more[hidden] { display: none; }
+.zp-legend { display: flex; gap: 16px; font-size: .82rem; color: var(--gray); margin-bottom: 16px; }
+.zp-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+/* qui fait quoi */
+.zp-switch { display: flex; background: #e6e3da; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.zp-switch button { flex: 1; border: 0; background: none; border-radius: 9px; padding: 11px 6px; font: inherit; font-weight: 700; color: var(--primary); cursor: pointer; }
+.zp-switch button[aria-selected=true] { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.zp-pane[hidden] { display: none; }
+.zp-pane ul { list-style: none; margin: 0; padding: 0; }
+.zp-pane li { padding: 10px 0 10px 28px; border-bottom: 1px solid rgba(43,62,86,.1); position: relative; }
+.zp-pane li:last-child { border-bottom: 0; }
+.zp-pane li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 10px; height: 10px; border-radius: 2px; background: var(--primary); transform: rotate(45deg); }
+.zp-pane.you li::before { background: var(--warning); }
+/* contact rapide */
+.zp-fast { display: grid; gap: 10px; }
+.zp-wa { display: flex; align-items: center; justify-content: center; gap: 10px; background: #1faa59; color: #fff; border-radius: 12px; padding: 15px; font-weight: 700; text-decoration: none; }
+.zp-call { background: var(--primary); border-radius: 14px; padding: 18px; color: #fff; }
+.zp-call strong { display: block; margin-bottom: 10px; }
+.zp-call .zp-opts { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+.zp-call .zp-opt { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); text-align: center; padding: 11px 4px; }
+.zp-call .zp-opt[aria-pressed=true] { background: #fff; color: var(--primary); }
+.zp-call input[type=tel] { width: 100%; border: 0; border-radius: 10px; padding: 12px 14px; font: inherit; margin-bottom: 10px; }
+.zp-call .zp-next { width: 100%; background: var(--warning); color: #fff; }
+.zp-h3 { color: var(--primary); font-size: 1.2rem; margin: 28px 0 14px; }
+#mois-de-paie .zp-cal button { background: var(--gray-bg); }
+#mois-de-paie .zp-box { background: var(--gray-bg); }
+.zp-box a { color: var(--primary); text-decoration: underline; }
