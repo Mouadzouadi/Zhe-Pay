@@ -1607,3 +1607,9 @@ a.service-card h3 { margin-top: 10px; }
 }
 
 .hero-subtitle a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tableaux des pages de contenu */
+.page-content table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 0.95rem; }
+.page-content th, .page-content td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(43, 62, 86, 0.15); vertical-align: top; line-height: 1.5; }
+.page-content thead th { color: var(--primary); border-bottom: 2px solid var(--primary); }
+.page-content tbody th { font-weight: 600; color: var(--primary); width: 34%; }
