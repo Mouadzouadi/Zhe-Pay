@@ -1616,5 +1616,5 @@ a.service-card h3 { margin-top: 10px; }
 
 /* Icônes au trait (remplacent les émoticônes) */
 .zp-ico { width: 1em; height: 1em; color: var(--primary); display: inline-block; vertical-align: middle; }
-.intro-icon .zp-ico { width: 40px; height: 40px; padding: 9px; box-sizing: content-box; background: var(--primary-bg); border-radius: 14px; }
+.intro-icon .zp-ico { padding: 9px; box-sizing: content-box; background: var(--primary-bg); border-radius: 14px; }
 .success-icon .zp-ico { color: var(--success); width: 48px; height: 48px; }
