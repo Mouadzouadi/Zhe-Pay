@@ -108,3 +108,33 @@
   #enjeux .service-card { padding: 18px 20px; }
   #enjeux .service-card h3 { margin-bottom: 6px; }
 }
+
+/* affichage ordinateur : services compacts, mois de paie en ligne */
+@media (min-width: 769px) {
+  #services .services-grid:not(.open) > .service-card:nth-child(n+9) { display: none; }
+  .zp-moresvc { display: block; }
+  #services .services-grid.open ~ .zp-moresvc { display: none; }
+  #services .services-grid { gap: 16px; }
+  #services .services-grid > .service-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-content: start; padding: 18px 18px 16px; }
+  #services .services-grid > .service-card > .service-icon { grid-row: 1 / span 3; width: 40px; height: 40px; margin: 0; }
+  #services .services-grid > .service-card > .service-icon svg { width: 20px; height: 20px; }
+  #services .services-grid > .service-card > h3 { grid-column: 2; font-size: 1rem; margin: 0 0 4px; }
+  #services .services-grid > .service-card > p { grid-column: 2; font-size: .84rem; line-height: 1.5; margin: 0; }
+  #services .services-grid > .service-card > p:first-of-type { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #services .services-grid > .service-card > p + p { margin-top: 6px; }
+}
+@media (min-width: 900px) {
+  #mois-de-paie .zp-wrap { max-width: 1040px; }
+  #mois-de-paie .zp-legend { justify-content: center; }
+  #mois-de-paie .zp-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding-bottom: 76px; }
+  #mois-de-paie .zp-cal::before { left: 10%; right: 10%; top: 27px; bottom: auto; width: auto; height: 2px; }
+  #mois-de-paie .zp-cal li { position: static; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #mois-de-paie .zp-cal .zp-day { position: relative; flex: none; }
+  #mois-de-paie .zp-cal button { flex: 1; text-align: center; border: 1.5px solid rgba(43,62,86,.18); box-shadow: none; padding: 14px 10px; }
+  #mois-de-paie .zp-cal button:hover { border-color: var(--primary); }
+  #mois-de-paie .zp-cal button[aria-expanded=true] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #fff; }
+  #mois-de-paie .zp-cal .zp-more { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; min-height: 60px; text-align: center; font-size: 1rem; display: flex; align-items: center; justify-content: center; padding: 0 60px; }
+  #mois-de-paie .zp-cal .zp-more[hidden] { display: none; }
+  #mois-de-paie .zp-h3, #mois-de-paie .zp-sub { text-align: center; }
+  #mois-de-paie .zp-wrap > .zp-box { max-width: 760px; margin-left: auto; margin-right: auto; }
+}
