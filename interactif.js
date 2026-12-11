@@ -76,3 +76,8 @@
   });
   pick('idf');
 })();
+
+(function () {
+  var b = document.getElementById('zpMoreSvc'); if (!b) return;
+  b.addEventListener('click', function () { var g = document.querySelector('#services .services-grid'); if (g) g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); });
+})();

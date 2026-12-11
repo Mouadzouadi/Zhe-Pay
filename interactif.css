@@ -83,3 +83,22 @@
 .zp-regpane span { display: block; font-weight: 600; color: var(--dark-3); margin: 4px 0 6px; }
 .zp-regpane p { margin: 0; color: var(--dark-3); }
 .zp-mapnote { margin: 14px 0 0; font-size: .92rem; color: var(--gray); }
+
+/* accueil court */
+.zp-moresvc { display: none; text-align: center; margin-top: 18px; }
+@media (max-width: 768px) {
+  #services .services-grid:not(.open) > .service-card:nth-child(n+5) { display: none; }
+  .zp-moresvc { display: block; }
+  #services .services-grid.open ~ .zp-moresvc { display: none; }
+}
+.zp-sub { color: var(--dark-3); margin: 0 0 14px; }
+.contact-grid.zp-one { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+
+@media (max-width: 768px) {
+  #avis .testimonials-grid { display: flex; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+  #avis .testimonial-card { flex: 0 0 84%; scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
+  #articles .services-grid { gap: 10px; }
+  #articles .service-card { padding: 16px 18px; }
+  #articles .service-card p { display: none; }
+  #articles .service-card h3 { font-size: 1rem; margin: 6px 0 0; }
+}
