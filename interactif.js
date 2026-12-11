@@ -62,3 +62,17 @@
     });
   }
 })();
+
+(function () {
+  var wrap = document.querySelector('.zp-mapwrap'); if (!wrap) return;
+  function pick(r) {
+    wrap.querySelectorAll('.zp-pin').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-r') === r); });
+    wrap.querySelectorAll('.zp-reg').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === r ? 'true' : 'false'); });
+    wrap.querySelectorAll('.zp-regpane').forEach(function (d) { d.hidden = d.getAttribute('data-r') !== r; });
+  }
+  wrap.querySelectorAll('.zp-pin, .zp-reg').forEach(function (el) {
+    el.addEventListener('click', function () { pick(el.getAttribute('data-r')); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el.getAttribute('data-r')); } });
+  });
+  pick('idf');
+})();

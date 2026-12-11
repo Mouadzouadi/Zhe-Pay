@@ -63,3 +63,23 @@
 #mois-de-paie .zp-cal button { background: var(--gray-bg); }
 #mois-de-paie .zp-box { background: var(--gray-bg); }
 .zp-box a { color: var(--primary); text-decoration: underline; }
+
+/* carte */
+.zp-mapwrap { display: grid; gap: 20px; max-width: 900px; margin: 0 auto; align-items: center; }
+@media (min-width: 800px) { .zp-mapwrap { grid-template-columns: 1fr 1fr; } }
+.zp-map { width: 100%; max-width: 380px; height: auto; margin: 0 auto; display: block; }
+.zp-fr { fill: #e6e3da; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+.zp-pin { cursor: pointer; outline: none; }
+.zp-pin .halo { fill: var(--primary); opacity: .15; }
+.zp-pin .dot { fill: var(--primary); stroke: #fff; stroke-width: 2; }
+.zp-pin.on .halo { fill: var(--warning); opacity: .3; }
+.zp-pin.on .dot { fill: var(--warning); }
+.zp-pin:focus-visible .halo { opacity: .45; }
+.zp-regs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.zp-reg { border: 1.5px solid var(--gray-lighter); background: #fff; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: .9rem; font-weight: 600; color: var(--primary); cursor: pointer; }
+.zp-reg[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.zp-regpane[hidden] { display: none; }
+.zp-regpane strong { display: block; color: var(--primary); font-size: 1.1rem; }
+.zp-regpane span { display: block; font-weight: 600; color: var(--dark-3); margin: 4px 0 6px; }
+.zp-regpane p { margin: 0; color: var(--dark-3); }
+.zp-mapnote { margin: 14px 0 0; font-size: .92rem; color: var(--gray); }
