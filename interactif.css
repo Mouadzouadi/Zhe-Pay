@@ -138,3 +138,6 @@
   #mois-de-paie .zp-h3, #mois-de-paie .zp-sub { text-align: center; }
   #mois-de-paie .zp-wrap > .zp-box { max-width: 760px; margin-left: auto; margin-right: auto; }
 }
+
+/* accueil mobile : air sous l'en-tête */
+@media (max-width: 768px) { .hero { padding-top: 116px; } }
