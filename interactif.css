@@ -141,3 +141,6 @@
 
 /* accueil mobile : air sous l'en-tête */
 @media (max-width: 768px) { .hero { padding-top: 116px; } }
+
+/* pied de page : 5 colonnes sur ordinateur */
+@media (min-width: 1025px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr; } }
