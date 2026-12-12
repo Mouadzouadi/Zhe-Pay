@@ -81,3 +81,31 @@
   var b = document.getElementById('zpMoreSvc'); if (!b) return;
   b.addEventListener('click', function () { var g = document.querySelector('#services .services-grid'); if (g) g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); });
 })();
+
+// Envoi des formulaires sans quitter le site
+(function () {
+  ['zpDevis', 'zpRappel'].forEach(function (id) {
+    var f = document.getElementById(id); if (!f || !window.fetch) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = f.querySelector('button[type=submit]'), txt = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Envoi en cours';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw 0;
+          var ok = document.createElement('div');
+          ok.className = 'zp-merci'; ok.setAttribute('role', 'status');
+          ok.innerHTML = id === 'zpDevis'
+            ? '<strong>Merci, votre demande est bien envoyée.</strong><p>Nous vous répondons sous 24 h ouvrées, par e-mail ou par téléphone.</p>'
+            : '<strong>Merci, c\'est noté.</strong><p>Nous vous rappelons au moment choisi, du lundi au vendredi.</p>';
+          f.replaceWith(ok);
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = txt;
+          var m = f.querySelector('.zp-err');
+          if (!m) { m = document.createElement('p'); m.className = 'zp-err zp-small'; m.setAttribute('role', 'alert'); btn.parentNode.appendChild(m); }
+          m.textContent = 'L\'envoi n\'a pas abouti. Réessayez, ou appelez-nous au 07 69 33 86 81.';
+        });
+    });
+  });
+})();

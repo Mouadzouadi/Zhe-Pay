@@ -144,3 +144,6 @@
 
 /* pied de page : 5 colonnes sur ordinateur */
 @media (min-width: 1025px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr; } }
+.zp-merci{background:#fff;border-radius:14px;padding:22px;text-align:center;color:#2b3e56;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.zp-merci strong{display:block;font-size:1.15rem;margin-bottom:6px}.zp-merci p{margin:0}
+.zp-err{color:#b42318;margin-top:8px}
