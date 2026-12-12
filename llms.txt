@@ -27,6 +27,8 @@ Dix ans d'expertise en paie et SIRH. Secteurs suivis : restauration et restaurat
 - [Experts-comptables](https://zhepay.fr/sous-traitance-paie-expert-comptable.html)
 
 ## Guides
+- [Cabinet de paie ou expert-comptable](https://zhepay.fr/cabinet-paie-ou-expert-comptable.html)
+- [Externaliser ou embaucher un gestionnaire de paie](https://zhepay.fr/externaliser-ou-embaucher-gestionnaire-paie.html)
 - [Externaliser la paie ou prendre un logiciel](https://zhepay.fr/externaliser-paie-ou-logiciel.html)
 - [Externaliser la paie d'une TPE](https://zhepay.fr/externaliser-paie-tpe.html)
 - [Changer de prestataire de paie](https://zhepay.fr/changer-prestataire-paie.html)
