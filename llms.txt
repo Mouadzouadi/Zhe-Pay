@@ -1,0 +1,33 @@
+# ZHE PAY
+
+> ZHE PAY est un cabinet de paie externalisée pour les TPE et PME, partout en France. Bulletins de paie, DSN, contrats et DPAE, sorties de salariés, accompagnement Urssaf. À partir de 19 € HT le bulletin. Audit de paie gratuit avant signature.
+
+Dix ans d'expertise en paie et SIRH. Secteurs suivis : restauration et restauration rapide, BTP, transport, commerce, événementiel. Sous-traitance de paie pour les experts-comptables.
+
+## Services
+- [Bulletins de paie](https://zhepay.fr/bulletins-de-paie.html): bulletins externalisés, exemple de bulletin
+- [DPAE](https://zhepay.fr/dpae.html): déclaration préalable à l'embauche
+- [Contrats de travail](https://zhepay.fr/contrats-de-travail.html)
+- [Arrêts de travail](https://zhepay.fr/arrets-de-travail.html)
+- [Rupture de contrat et solde de tout compte](https://zhepay.fr/solde-de-tout-compte.html)
+- [Contrôle Urssaf](https://zhepay.fr/controle-urssaf.html)
+- [Audit de paie gratuit](https://zhepay.fr/audit-paie-gratuit.html)
+- [SIRH](https://zhepay.fr/sirh.html)
+
+## Tarifs et contact
+- [Tarifs](https://zhepay.fr/tarifs.html): à partir de 19 € HT le bulletin, devis gratuit
+- [Contact](https://zhepay.fr/contact.html): devis sous 24 h, du lundi au vendredi de 9 h à 18 h
+
+## Secteurs
+- [Restauration](https://zhepay.fr/restauration.html)
+- [BTP](https://zhepay.fr/btp.html)
+- [Transport](https://zhepay.fr/transport.html)
+- [Commerce](https://zhepay.fr/commerce.html)
+- [Événementiel](https://zhepay.fr/evenementiel.html)
+- [Experts-comptables](https://zhepay.fr/sous-traitance-paie-expert-comptable.html)
+
+## Guides
+- [Externaliser la paie ou prendre un logiciel](https://zhepay.fr/externaliser-paie-ou-logiciel.html)
+- [Externaliser la paie d'une TPE](https://zhepay.fr/externaliser-paie-tpe.html)
+- [Changer de prestataire de paie](https://zhepay.fr/changer-prestataire-paie.html)
+- [Articles paie et social](https://zhepay.fr/articles.html)
