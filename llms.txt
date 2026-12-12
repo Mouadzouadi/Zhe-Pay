@@ -26,6 +26,9 @@ Dix ans d'expertise en paie et SIRH. Secteurs suivis : restauration et restaurat
 - [Événementiel](https://zhepay.fr/evenementiel.html)
 - [Experts-comptables](https://zhepay.fr/sous-traitance-paie-expert-comptable.html)
 
+## Outil gratuit
+- [Calculs de paie gratuits](https://zhepay.fr/calcul-paie-gratuit.html): salaire minimum selon la convention collective, salaire d'un apprenti, coût d'un rappel de salaire
+
 ## Guides
 - [Cabinet de paie ou expert-comptable](https://zhepay.fr/cabinet-paie-ou-expert-comptable.html)
 - [Externaliser ou embaucher un gestionnaire de paie](https://zhepay.fr/externaliser-ou-embaucher-gestionnaire-paie.html)

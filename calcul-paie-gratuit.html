@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcul de paie gratuit : salaire minimum, apprenti, rappel | ZHE PAY</title>
+    <meta name="description" content="Calculs de paie gratuits et sans inscription : salaire minimum selon la convention collective, salaire d'un apprenti, coût d'un rappel de salaire.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://zhepay.fr/calcul-paie-gratuit.html">
+    <meta property="og:title" content="Calcul de paie gratuit : salaire minimum, apprenti, rappel | ZHE PAY">
+    <meta property="og:description" content="Calculs de paie gratuits et sans inscription : salaire minimum selon la convention collective, salaire d'un apprenti, coût d'un rappel de salaire.">
+    <meta property="og:url" content="https://zhepay.fr/calcul-paie-gratuit.html">
+    <meta property="og:site_name" content="ZHE PAY">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://zhepay.fr/img/logo.png">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://zhepay.fr/"}, {"@type": "ListItem", "position": 2, "name": "Calcul de paie gratuit", "item": "https://zhepay.fr/calcul-paie-gratuit.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculs de paie gratuits ZHE PAY", "url": "https://zhepay.fr/calcul-paie-gratuit.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Navigateur web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@type": "Organization", "name": "ZHE PAY", "url": "https://zhepay.fr/"}}</script>
+<style>.zp-calc .intro{font-size:1.05em}.zp-calc .onglets{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.zp-calc .onglets button{border:1px solid #c9ced8;background:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:.95em}.zp-calc .onglets button.actif{background:#1d2330;color:#fff;border-color:#1d2330}.zp-calc section.calc{background:#fff;border:1px solid #e1e4ea;border-radius:12px;padding:20px 22px;margin-bottom:18px}.zp-calc section.calc h2{margin-top:0;font-size:1.2em}.zp-calc .champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 18px}.zp-calc label{display:block;font-size:.9em;color:#444}.zp-calc input,.zp-calc select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #c9ced8;border-radius:6px;font-size:1em;margin-top:3px}.zp-calc .res{margin-top:16px;background:#f1f6ff;border-left:4px solid #2f6fdb;padding:12px 16px;border-radius:6px}.zp-calc .res .gros{font-size:1.6em;font-weight:700}.zp-calc .note{font-size:.85em;color:#666;margin-top:10px}.zp-calc .alerte{color:#a14a00}.zp-calc [hidden]{display:none!important}</style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="img/logo-t.webp" alt="ZHE PAY" class="logo-img" width="119" height="120"><span class="logo-name" style="color:#2b3e56;font-weight:800;font-size:1.6rem;letter-spacing:.02em;white-space:nowrap;margin-left:-2px">ZHE PAY</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/a-propos.html">À propos</a></li>
+                <li><a href="/tarifs.html">Tarifs</a></li>
+                <li><a href="/articles.html">Articles</a></li>
+                <li><a href="/#faq">FAQ</a></li>
+                <li><a href="/#contact" class="btn btn-nav">Devis gratuit</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <section class="section">
+            <div class="container page-content zp-calc">
+                <p><a href="/">&larr; Retour à l'accueil</a></p>
+                <h1>Calculs de paie gratuits</h1>
+
+  <p class="intro section-lead">Trois calculs qu'un gestionnaire de paie fait en premier. Gratuits, sans inscription. <b>Rien n'est envoyé : tout se calcule sur votre écran.</b></p>
+  <div class="onglets">
+    <button type="button" data-o="min" class="actif">Salaire minimum de la convention</button>
+    <button type="button" data-o="app">Salaire d'un apprenti</button>
+    <button type="button" data-o="rap">Coût d'un rappel de salaire</button>
+  </div>
+
+  <section class="calc" id="min">
+    <h2>Le salaire minimum à verser</h2>
+    <p>Le plus élevé entre le SMIC et le minimum de la convention collective pour le niveau du salarié.</p>
+    <div class="champs">
+      <label>Convention collective<select id="m-ccn"></select></label>
+      <label>Niveau ou classification<select id="m-niv"></select></label>
+      <label>Heures payées dans le mois<input id="m-h" type="number" step="0.01" value="151.67"></label>
+      <label>Mois de paie<input id="m-mois" type="month"></label>
+      <label>Taux horaire versé (facultatif, €)<input id="m-tx" type="number" step="0.01" placeholder="ex. 12,40"></label>
+    </div>
+    <div class="res" id="m-res"></div>
+  </section>
+
+  <section class="calc" id="app" hidden>
+    <h2>Le salaire minimum d'un apprenti</h2>
+    <p>Un pourcentage du SMIC selon l'âge et l'année de contrat. Dès 21 ans, le pourcentage s'applique au minimum de la convention s'il est plus élevé que le SMIC.</p>
+    <div class="champs">
+      <label>Âge de l'apprenti<input id="a-age" type="number" min="14" max="40" value="19"></label>
+      <label>Année de contrat<select id="a-an"><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e année</option></select></label>
+      <label>Mois de paie<input id="a-mois" type="month"></label>
+      <label>Minimum horaire de la convention (facultatif, €)<input id="a-ccn" type="number" step="0.01" placeholder="laisser vide si inconnu"></label>
+      <label>Heures payées dans le mois<input id="a-h" type="number" step="0.01" value="151.67"></label>
+    </div>
+    <div class="res" id="a-res"></div>
+    <p class="note">Source : article D6222-26 du Code du travail. Une convention collective ou le contrat peut prévoir plus. L'âge change le pourcentage dès le premier jour du mois qui suit l'anniversaire.</p>
+  </section>
+
+  <section class="calc" id="rap" hidden>
+    <h2>Ce que coûte une erreur de salaire découverte tard</h2>
+    <p>Un salarié peut réclamer jusqu'à 3 ans de rappel de salaire. L'URSSAF peut redresser 3 ans de cotisations, plus l'année en cours.</p>
+    <div class="champs">
+      <label>Écart par mois et par salarié (€ brut)<input id="r-ecart" type="number" step="0.01" value="45"></label>
+      <label>Nombre de salariés concernés<input id="r-nb" type="number" min="1" value="3"></label>
+      <label>Depuis combien de mois<input id="r-mois" type="number" min="1" value="18"></label>
+      <label>Taux de cotisations patronales de l'entreprise (%, facultatif)<input id="r-tx" type="number" step="0.1" placeholder="voir un bulletin"></label>
+    </div>
+    <div class="res" id="r-res"></div>
+    <p class="note">Hors majorations de retard, pénalités et éventuels dommages et intérêts. Ordre de grandeur, pas un conseil juridique.</p>
+  </section>
+
+  <p><b>Une erreur trouvée ?</b> Nous vérifions gratuitement votre paie avant toute signature : salaires minimums, cotisations, DSN. <a href="audit-paie-gratuit.html">Demander un audit gratuit</a></p>
+<p class="note">Barèmes datés et sourcés. SMIC : décrets de revalorisation publiés au Journal officiel. Grilles conventionnelles : avenants cités sous chaque calcul ; celles marquées « à confirmer » sont à vérifier sur Légifrance avant usage.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 ZHE PAY — Tous droits réservés.</p>
+                <p><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="/">Accueil</a></p>
+                <p><a href="a-propos.html">À propos</a> · <a href="tarifs.html">Tarifs</a> · <a href="audit-paie-gratuit.html">Audit gratuit</a> · <a href="solde-de-tout-compte.html">Solde de tout compte</a> · <a href="controle-urssaf.html">Contrôle Urssaf</a> · <a href="arrets-de-travail.html">Arrêts de travail</a> · <a href="articles.html">Articles</a> · <a href="contact.html">Contact</a></p>
+            </div>
+        </div>
+    </footer>
+    <script>/* Moteur d'audit DSN - ZHE PAY - v0.1
+ * Lit un ou plusieurs fichiers DSN mensuelle (norme NEODeS) et renvoie des anomalies
+ * classées rouge / orange / vert. Tourne dans le navigateur ou sous Node, sans serveur.
+ */
+(function (root) {
+  'use strict';
+
+  // SMIC horaire brut par date d'effet (AAAAMM). À tenir à jour.
+  // Paramètres réglementaires : à vérifier à chaque changement (source indiquée).
+  var SMIC = [
+    { from: '202501', taux: 11.88 },
+    { from: '202601', taux: 12.02 },  // à vérifier
+    { from: '202606', taux: 12.31 },  // SMIC au 01/06/2026
+    { from: '202612', taux: 12.51 }   // décret 2026-1082, au 01/12/2026
+  ];
+  var PMSS = [{ from: '202501', v: 3925 }, { from: '202601', v: 4005 }];
+  // Taux fixes par code type de personnel URSSAF (bloc S21.G00.23), en %.
+  var TAUX_CTP = {
+    '260': { lib: 'CSG / CRDS', taux: 9.70 },
+    '772': { lib: 'Assurance chômage', taux: 4.00 },
+    '937': { lib: 'AGS', taux: 0.25 },
+    '332': { lib: 'FNAL plafonné (moins de 50 salariés)', taux: 0.10 },
+    '236': { lib: 'FNAL déplafonné (50 salariés et plus)', taux: 0.50 }
+  };
+  // Apprentis, 1re année, % du SMIC selon l'âge (minimum légal le plus bas).
+  function minApprenti(age) { return age < 18 ? 27 : age < 21 ? 43 : age < 26 ? 53 : 100; }
+  function valeurA(table, mois, champ) { var v = null; table.forEach(function (x) { if (mois >= x.from) v = x[champ]; }); return v; }
+  function smicPour(mois) { return valeurA(SMIC, mois, 'taux'); }
+
+  var NATURES = { '01': 'CDI', '02': 'CDD', '03': 'Mission (intérim)', '07': 'CDI intermittent',
+    '08': 'CDD d\'usage', '09': 'CDD senior', '10': 'CDD à objet défini', '29': 'Convention de stage',
+    '64': 'Apprentissage', '65': 'Apprentissage', '80': 'Mandataire social', '89': 'Volontariat' };
+  var CDD = ['02', '03', '08', '09', '10'];
+  var APPRENTI = ['64', '65'];
+
+  function d(ddmmyyyy) { // JJMMAAAA -> AAAAMMJJ
+    if (!ddmmyyyy || ddmmyyyy.length !== 8) return '';
+    return ddmmyyyy.slice(4) + ddmmyyyy.slice(2, 4) + ddmmyyyy.slice(0, 2);
+  }
+  function lisible(ddmmyyyy) {
+    return ddmmyyyy && ddmmyyyy.length === 8 ? ddmmyyyy.slice(0, 2) + '/' + ddmmyyyy.slice(2, 4) + '/' + ddmmyyyy.slice(4) : '';
+  }
+  function num(v) { var n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function eur(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+
+  /* ---------- Lecture du fichier ---------- */
+  function parse(texte) {
+    var lignes = texte.split(/\r?\n/);
+    var dsn = { mois: '', siren: '', raison: '', etablissements: [], erreursLecture: [] };
+    var dernier30 = '', etab = null, sal = null, contrat = null, vers = null, rem = null, cot = null, bloc22 = null;
+
+    lignes.forEach(function (l, i) {
+      l = l.trim();
+      if (!l) return;
+      var m = l.match(/^(S\d{2}\.G\d{2}\.\d{2})\.(\d{3}),'(.*)'$/);
+      if (!m) { dsn.erreursLecture.push('Ligne ' + (i + 1) + ' illisible : ' + l.slice(0, 60)); return; }
+      var bloc = m[1], rub = m[2], val = m[3];
+
+      switch (bloc) {
+        case 'S20.G00.05': if (rub === '005') dsn.mois = val; break;
+        case 'S21.G00.06': if (rub === '001') dsn.siren = val; break;
+        case 'S21.G00.11':
+          if (rub === '001') { etab = { nic: val, effectif: null, salaries: [], bordereaux: [], paiements: [] }; dsn.etablissements.push(etab); }
+          if (rub === '008' && etab) etab.effectif = parseInt(val, 10);
+          break;
+        case 'S21.G00.20':
+          if (!etab) break;
+          if (rub === '001') etab.paiements.push({ organisme: val, montant: 0 });
+          if (rub === '005') etab.paiements[etab.paiements.length - 1].montant = num(val);
+          break;
+        case 'S21.G00.22':
+          if (!etab) break;
+          if (rub === '001') { bloc22 = { organisme: val, montant: 0, ctp: [] }; etab.bordereaux.push(bloc22); }
+          if (rub === '005' && bloc22) bloc22.montant = num(val);
+          break;
+        case 'S21.G00.23':
+          if (rub === '001' && bloc22) bloc22.ctp.push({ code: val, qualifiant: '', taux: null, assiette: 0, montant: 0 });
+          if (bloc22 && bloc22.ctp.length) {
+            var ct = bloc22.ctp[bloc22.ctp.length - 1];
+            if (rub === '002') ct.qualifiant = val;
+            if (rub === '003') ct.taux = num(val);
+            if (rub === '004') ct.assiette = num(val);
+          }
+          if (rub === '005' && bloc22 && bloc22.ctp.length) bloc22.ctp[bloc22.ctp.length - 1].montant = num(val);
+          break;
+        case 'S21.G00.30':
+          // Nouvel individu : rubrique 001 (NIR), ou retour en arrière dans la numérotation (NIR absent)
+          if (rub === '001' || !sal || rub <= dernier30) {
+            sal = { nir: rub === '001' ? val : '', nom: '', prenom: '', sexe: '', naissance: '', matricule: '', ntt: '',
+              contrats: [], versements: [], fins: [], arrets: [], adhesions: 0, cp: '' };
+            if (etab) etab.salaries.push(sal);
+            contrat = null; vers = null; rem = null; cot = null;
+            if (rub === '001') { dernier30 = rub; break; }
+          }
+          dernier30 = rub;
+          if (!sal) break;
+          if (rub === '002') sal.nom = val;
+          if (rub === '004') sal.prenom = val;
+          if (rub === '005') sal.sexe = val;
+          if (rub === '006') sal.naissance = val;
+          if (rub === '019') sal.matricule = val;
+          if (rub === '020') sal.ntt = val;
+          if (rub === '009') sal.cp = val;
+          break;
+        case 'S21.G00.40':
+          if (!sal) break;
+          dernier30 = '999';
+          if (rub === '001') { contrat = { debut: val, statut: '', pcs: '', nature: '', numero: '', finPrev: '', quotite: 0, quotiteRef: 0, modalite: '', idcc: '', motif: '', classification: '', statutRetraite: '', codeAT: '', tauxAT: null }; sal.contrats.push(contrat); }
+          if (!contrat) break;
+          if (rub === '002') contrat.statut = val;
+          if (rub === '004') contrat.pcs = val;
+          if (rub === '007') contrat.nature = val;
+          if (rub === '009') contrat.numero = val;
+          if (rub === '010') contrat.finPrev = val;
+          if (rub === '012') contrat.quotiteRef = num(val);
+          if (rub === '013') contrat.quotite = num(val);
+          if (rub === '014') contrat.modalite = val;
+          if (rub === '017') contrat.idcc = val;
+          if (rub === '021') contrat.motif = val;
+          if (rub === '041') contrat.classification = val;
+          if (rub === '003') contrat.statutRetraite = val;
+          if (rub === '040') contrat.codeAT = val;
+          if (rub === '043') contrat.tauxAT = num(val);
+          break;
+        case 'S21.G00.50':
+          if (!sal) break;
+          if (rub === '001') { vers = { date: val, netFiscal: 0, netVerse: 0, bases: {}, primes: [], tauxPas: null, montantPas: 0, remunerations: [], cotisations: [] }; sal.versements.push(vers); }
+          if (!vers) break;
+          if (rub === '002') vers.netFiscal = num(val);
+          if (rub === '004') vers.netVerse = num(val);
+          if (rub === '006') vers.tauxPas = num(val);
+          if (rub === '009') vers.montantPas = num(val);
+          break;
+        case 'S21.G00.51':
+          if (!vers) break;
+          if (rub === '001') { rem = { debut: val, fin: '', contrat: '', type: '', heures: 0, montant: 0 }; vers.remunerations.push(rem); }
+          if (!rem) break;
+          if (rub === '002') rem.fin = val;
+          if (rub === '010') rem.contrat = val;
+          if (rub === '011') rem.type = val;
+          if (rub === '012') rem.heures = num(val);
+          if (rub === '013') rem.montant = num(val);
+          break;
+        case 'S21.G00.52':
+          if (!vers) break;
+          if (rub === '001') vers.primes.push({ type: val, montant: 0 });
+          if (rub === '002' && vers.primes.length) vers.primes[vers.primes.length - 1].montant = num(val);
+          break;
+        case 'S21.G00.78':
+          if (!vers) break;
+          if (rub === '001') { vers._base = val; }
+          if (rub === '004' && vers._base) vers.bases[vers._base] = (vers.bases[vers._base] || 0) + num(val);
+          break;
+        case 'S21.G00.81':
+          if (!vers) break;
+          if (rub === '001') { cot = { code: val, base: 0, montant: 0, taux: null }; vers.cotisations.push(cot); }
+          if (!cot) break;
+          if (rub === '003') cot.base = num(val);
+          if (rub === '004') cot.montant = num(val);
+          if (rub === '007') cot.taux = num(val);
+          break;
+        case 'S21.G00.60':
+          if (!sal) break;
+          if (rub === '001') sal.arrets.push({ motif: val, dernierJour: '', finPrev: '', subrogation: '', reprise: '' });
+          var ar = sal.arrets[sal.arrets.length - 1];
+          if (!ar) break;
+          if (rub === '002') ar.dernierJour = val;
+          if (rub === '003') ar.finPrev = val;
+          if (rub === '004') ar.subrogation = val;
+          if (rub === '010') ar.reprise = val;
+          break;
+        case 'S21.G00.62':
+          if (!sal) break;
+          if (rub === '001') sal.fins.push({ date: val, motif: '' });
+          if (rub === '002' && sal.fins.length) sal.fins[sal.fins.length - 1].motif = val;
+          break;
+        case 'S21.G00.70': if (sal && rub === '001') sal.adhesions++; break;
+      }
+    });
+    // Mois principal déclaré au format AAAAMM
+    dsn.moisAAAAMM = dsn.mois ? d(dsn.mois).slice(0, 6) : '';
+    return dsn;
+  }
+
+  /* ---------- Contrôles ---------- */
+  function ageAu(naiss, aaaammjj) { // naiss JJMMAAAA
+    if (!naiss || naiss.length !== 8) return null;
+    var n = d(naiss), age = parseInt(aaaammjj.slice(0, 4), 10) - parseInt(n.slice(0, 4), 10);
+    if (aaaammjj.slice(4) < n.slice(4)) age--;
+    return age;
+  }
+  function moisEntre(a1, a2) { // AAAAMMJJ
+    return (parseInt(a2.slice(0, 4), 10) - parseInt(a1.slice(0, 4), 10)) * 12 + parseInt(a2.slice(4, 6), 10) - parseInt(a1.slice(4, 6), 10) + (a2.slice(6) >= a1.slice(6) ? 0 : -1) + 1;
+  }
+  function moisSuivant(m) { var y = parseInt(m.slice(0, 4), 10), mo = parseInt(m.slice(4), 10) + 1; if (mo > 12) { mo = 1; y++; } return y + (mo < 10 ? '0' : '') + mo; }
+  function nom(s) { return (s.nom + ' ' + s.prenom).trim() + (s.matricule ? ' (' + s.matricule + ')' : ''); }
+
+  function auditer(dsn, precedente, historique) {
+    historique = historique || [];
+    var anomalies = [];
+    function a(niveau, volet, sal, texte, conseil) {
+      anomalies.push({ niveau: niveau, volet: volet, salarie: sal ? nom(sal) : 'Établissement', texte: texte, conseil: conseil || '' });
+    }
+    function eu(x) { var l = anomalies[anomalies.length - 1]; if (l && x > 0) l.euros = Math.round(((l.euros || 0) + x) * 100) / 100; }
+    var mois = dsn.moisAAAAMM;
+    var smic = smicPour(mois);
+    var finMois = mois + '31';
+    var nirVus = {};
+
+    dsn.erreursLecture.slice(0, 5).forEach(function (e) { a('rouge', 'DSN', null, e, 'Vérifier que le fichier est bien une DSN au format texte.'); });
+    if (!mois) a('rouge', 'DSN', null, 'Mois principal déclaré (S20.G00.05.005) absent.', '');
+
+    dsn.etablissements.forEach(function (etab) {
+      var nbSal = etab.salaries.length;
+
+      // DSN : effectif
+      if (etab.effectif !== null && Math.abs(etab.effectif - nbSal) > Math.max(2, nbSal * 0.2)) {
+        a('orange', 'DSN', null, 'Effectif déclaré ' + etab.effectif + ' pour ' + nbSal + ' salariés présents dans le fichier.', 'Contrôler l\'effectif de fin de mois.');
+      }
+
+      // DSN : cotisations individuelles URSSAF vs bordereau (contrôle global simple)
+      etab.bordereaux.forEach(function (b) {
+        var ctp = b.ctp.reduce(function (t, c) { return t + c.montant; }, 0);
+        if (b.ctp.length && Math.abs(ctp - b.montant) > 1) {
+          a('rouge', 'DSN', null, 'Bordereau ' + b.organisme + ' : total ' + eur(b.montant) + ' différent de la somme des codes types (' + eur(ctp) + ').', 'Recalculer le bordereau avant envoi.');
+        }
+      });
+      // DSN : paiement vs bordereau URSSAF
+      etab.bordereaux.forEach(function (b) {
+        var p = etab.paiements.filter(function (x) { return x.organisme === b.organisme; })
+          .reduce(function (t, x) { return t + x.montant; }, 0);
+        if (etab.paiements.length && Math.abs(p - b.montant) > 1) {
+          a('rouge', 'DSN', null, 'Paiement à ' + b.organisme + ' (' + eur(p) + ') différent du bordereau (' + eur(b.montant) + ').', 'Corriger le montant du versement.');
+        }
+      });
+
+      etab.salaries.forEach(function (s) {
+        var c = s.contrats[s.contrats.length - 1] || {};
+        var apprenti = APPRENTI.indexOf(c.nature) >= 0;
+
+        // Contrôles complémentaires (v0.15)
+        if (apprenti && !c.finPrev) a('rouge', 'RH', s, 'Contrat d\'apprentissage sans date de fin prévisionnelle.', 'Saisir la date de fin du contrat figurant sur le CERFA.');
+        if (c.nature === '01' && c.finPrev) a('orange', 'DSN', s, 'CDI déclaré avec une date de fin prévisionnelle (' + lisible(c.finPrev) + ').', 'Un CDI n\'a pas de date de fin : vider ce champ, ou corriger la nature du contrat.');
+        if (c.modalite === '20' && !c.quotite) a('rouge', 'DSN', s, 'Temps partiel déclaré sans durée contractuelle.', 'Renseigner la durée de travail prévue au contrat (heures par mois).');
+        if (c.debut && d(c.debut).slice(0, 6) > mois) a('rouge', 'DSN', s, 'Contrat commençant après le mois déclaré (' + lisible(c.debut) + ').', 'Déclarer ce salarié dans la DSN du mois de son embauche.');
+        var ageMois = s.naissance && s.naissance.length === 8 ? ageAu(s.naissance, finMois) : null;
+        s.arrets.forEach(function (ar) {
+          if (ar.reprise && ar.dernierJour && d(ar.reprise) <= d(ar.dernierJour)) a('rouge', 'DSN', s, 'Date de reprise (' + lisible(ar.reprise) + ') antérieure ou égale au dernier jour travaillé (' + lisible(ar.dernierJour) + ').', 'Corriger les dates de l\'arrêt dans le signalement et la paie.');
+        });
+        if (c.modalite === '20' && c.quotite && c.quotiteRef && c.quotite >= c.quotiteRef) a('orange', 'DSN', s, 'Temps partiel déclaré avec une durée (' + String(c.quotite).replace('.', ',') + ' h) égale ou supérieure au temps plein (' + String(c.quotiteRef).replace('.', ',') + ' h).', 'Corriger la modalité (temps plein) ou la durée contractuelle.');
+        if (c.nature === '29' && c.debut && c.finPrev && moisEntre(d(c.debut), d(c.finPrev)) > 6) a('rouge', 'RH', s, 'Stage de plus de 6 mois (' + lisible(c.debut) + ' au ' + lisible(c.finPrev) + ').', 'Un stage ne peut pas dépasser 6 mois par année d\'enseignement : vérifier la convention de stage.');
+        if (apprenti && c.debut && s.naissance && s.naissance.length === 8 && ageAu(s.naissance, d(c.debut)) >= 30) a('orange', 'RH', s, 'Apprenti âgé de 30 ans ou plus au début du contrat.', 'L\'apprentissage est limité à 29 ans révolus, sauf exceptions (RQTH, création d\'entreprise, sportif de haut niveau, suite de parcours) : vérifier le cas.');
+        if (!s.matricule) a('orange', 'RH', s, 'Matricule salarié absent.', 'Attribuer un matricule unique, identique dans le logiciel de paie et l\'outil de planning.');
+        var ouverts = s.contrats.filter(function (k) { return !k.finPrev || d(k.finPrev).slice(0, 6) >= mois; });
+        if (ouverts.length > 1 && !s.fins.length) a('orange', 'DSN', s, ouverts.length + ' contrats actifs en même temps pour ce salarié.', 'Vérifier qu\'un ancien contrat n\'a pas été laissé ouvert : déclarer sa fin, ou confirmer le cumul (deux emplois chez le même employeur).');
+        if (ouverts.some(function (k) { return k.nature === '80'; }) && ouverts.some(function (k) { return k.nature !== '80'; })) a('orange', 'RH', s, 'Mandataire social qui a aussi un contrat de travail : cumul à justifier.', 'Garder les preuves d\'un emploi réel distinct du mandat : fonctions techniques, salaire distinct, lien de subordination.');
+        if (ageMois !== null && (ageMois < 14 || ageMois > 75)) a('orange', 'RH', s, 'Âge inhabituel (' + ageMois + ' ans) : date de naissance à vérifier.', 'Comparer la date de naissance avec la pièce d\'identité.');
+        var vus = {};
+        s.versements.forEach(function (v) {
+          var brut1 = v.remunerations.filter(function (r) { return r.type === '001'; }).reduce(function (t, r) { return Math.max(t, r.montant); }, 0);
+          if (v.netVerse > 0 && v.netFiscal === 0 && !apprenti) a('orange', 'DSN', s, 'Net versé de ' + eur(v.netVerse) + ' avec un net imposable à 0.', 'Vérifier la rubrique du net imposable : seul un salaire exonéré (apprenti, stagiaire sous le seuil) peut être à 0.');
+          if (ageMois !== null && ageMois < 18 && v.remunerations.some(function (r) { return r.type === '017' && r.heures > 0; })) a('rouge', 'RH', s, 'Heures supplémentaires payées à un salarié mineur.', 'Un mineur ne peut pas dépasser 35 h par semaine sauf dérogation de l\'inspection du travail : vérifier l\'autorisation.');
+          // Fait générateur : période d'emploi pour les cotisations, mois de versement pour le PAS
+          var perAnt = v.remunerations.filter(function (r) { return r.debut && r.debut.length === 8 && d(r.debut).slice(0, 6) < mois && moisEntre(d(r.debut), mois + '01') > 2; })[0];
+          if (perAnt) a('orange', 'Paie', s, 'Rémunération de la période du ' + lisible(perAnt.debut) + (perAnt.fin ? ' au ' + lisible(perAnt.fin) : '') + ' versée en ' + mois.slice(4) + '/' + mois.slice(0, 4) + ' (fait générateur).', 'Appliquer aux cotisations les taux et plafonds de la période d\'emploi (rappel, prime rattachée à une période), et le taux de PAS du mois de versement ; déclarer en DSN avec la période de rattachement.');
+          if (v.netVerse < 0) a('rouge', 'Paie', s, 'Net versé négatif (' + eur(v.netVerse) + ').', 'Un net négatif doit être reporté sur le mois suivant ou remboursé par le salarié : ne pas le déclarer tel quel.');
+          if (brut1 > 0 && v.netVerse > brut1 + 1) a('orange', 'Paie', s, 'Net versé (' + eur(v.netVerse) + ') supérieur au brut (' + eur(brut1) + ').', 'Vérifier les éléments non soumis (frais, indemnités journalières, acomptes) ou une erreur de saisie.');
+          if (v.netFiscal > 0 && v.tauxPas === null) a('rouge', 'DSN', s, 'Taux de prélèvement à la source absent pour un net imposable de ' + eur(v.netFiscal) + '.', 'Appliquer le taux transmis par la DGFiP, ou le taux non personnalisé à défaut.');
+          var cle = v.date + '|' + v.netVerse;
+          if (v.netVerse > 0 && vus[cle]) a('orange', 'DSN', s, 'Deux versements identiques le ' + lisible(v.date) + ' (' + eur(v.netVerse) + ').', 'Vérifier qu\'un bulletin n\'a pas été déclaré deux fois.');
+          vus[cle] = true;
+        });
+
+        // RH : NIR
+        if (!s.nir) {
+          a('rouge', 'RH', s, 'NIR absent' + (s.ntt ? ' (NTT ' + s.ntt + ')' : '') + '.', 'Demander la carte Vitale ou l\'attestation de droits.');
+        } else if (!/^[12378]\d{2}(0[1-9]|1[0-2]|[2-9]\d)(\d{2}|2A|2B)\d{6}$/.test(s.nir)) {
+          a('rouge', 'RH', s, 'NIR mal formé : ' + s.nir + '.', 'Ressaisir le NIR (13 caractères, sans clé).');
+        } else {
+          if (s.nir[0] === '7' || s.nir[0] === '8') a('orange', 'RH', s, 'NIR provisoire (commence par ' + s.nir[0] + ').', 'Remplacer par le NIR définitif dès réception.');
+          var sexeNir = s.nir[0] === '1' || s.nir[0] === '7' ? '01' : (s.nir[0] === '2' || s.nir[0] === '8' ? '02' : '');
+          if (sexeNir && s.sexe && sexeNir !== s.sexe) a('rouge', 'RH', s, 'Le sexe déclaré ne correspond pas au NIR.', 'Corriger la civilité ou le NIR.');
+          if (s.naissance && s.naissance.length === 8) {
+            var aa = s.naissance.slice(6, 8), mm = s.naissance.slice(2, 4);
+            if (s.nir.slice(1, 3) !== aa) a('rouge', 'RH', s, 'Année de naissance différente entre le NIR et la date de naissance (' + lisible(s.naissance) + ').', 'Vérifier la pièce d\'identité.');
+            else if (parseInt(s.nir.slice(3, 5), 10) <= 12 && s.nir.slice(3, 5) !== mm) a('orange', 'RH', s, 'Mois de naissance différent entre le NIR et la date de naissance.', 'Vérifier la pièce d\'identité.');
+          }
+          if (nirVus[s.nir]) a('rouge', 'RH', s, 'NIR identique à celui de ' + nirVus[s.nir] + '.', 'Doublon ou erreur de saisie.');
+          nirVus[s.nir] = nom(s);
+        }
+
+        // RH : contrat
+        if (!c.pcs) a('orange', 'RH', s, 'Code PCS-ESE absent.', 'Renseigner le code emploi.');
+        if (!c.idcc || c.idcc === '9999') a('orange', 'RH', s, 'Convention collective (IDCC) absente ou « sans convention ».', 'Vérifier la CCN applicable.');
+        if (CDD.indexOf(c.nature) >= 0) {
+          if (!c.finPrev) a('rouge', 'RH', s, (NATURES[c.nature] || 'CDD') + ' sans date de fin prévisionnelle.', 'Un CDD sans terme est requalifiable en CDI.');
+          else if (d(c.finPrev) < mois + '01' && !s.fins.length) a('rouge', 'RH', s, 'CDD dont la fin prévue (' + lisible(c.finPrev) + ') est dépassée, sans signalement de fin.', 'Sortir le salarié ou saisir l\'avenant de renouvellement.');
+        }
+        if (c.modalite === '20' && c.quotite && c.quotite < 104 && c.quotiteRef >= 151) {
+          a('orange', 'RH', s, 'Temps partiel de ' + c.quotite + ' h par mois, sous le minimum légal de 24 h par semaine (104 h).', 'Vérifier la demande écrite du salarié ou la dérogation de branche.');
+        }
+
+        // RH : embauches, CDD, renouvellements, ancienneté, apprentis, mineurs
+        var debut = d(c.debut);
+        var ageSal = s.naissance ? ageAu(s.naissance, mois + '01') : null;
+        if (debut && debut.slice(0, 6) === mois) a('orange', 'RH', s, 'Embauche le ' + lisible(c.debut) + ' (' + (NATURES[c.nature] || 'contrat ' + c.nature) + ').', 'Vérifier la DPAE (avant l\'heure d\'embauche), le contrat signé et la visite d\'information.');
+        if (ageSal !== null && ageSal < 18) a('orange', 'RH', s, 'Salarié mineur (' + ageSal + ' ans).', 'Vérifier l\'autorisation parentale, les horaires (pas de nuit) et les travaux interdits.');
+        if (CDD.indexOf(c.nature) >= 0) {
+          if (!c.motif && c.nature !== '03') a('rouge', 'RH', s, 'CDD sans motif de recours déclaré.', 'Renseigner le motif (remplacement, accroissement, saisonnier...).');
+          if (c.finPrev && debut) {
+            var mDuree = moisEntre(debut, d(c.finPrev));
+            var max = c.motif === '05' ? 9 : 18;
+            if (mDuree > max) a('rouge', 'RH', s, 'CDD de ' + mDuree + ' mois, renouvellements compris, au-delà du maximum de ' + max + ' mois.', 'Risque de requalification en CDI.');
+            if (d(c.finPrev).slice(0, 6) === mois && !s.fins.length) a('orange', 'RH', s, 'CDD qui se termine le ' + lisible(c.finPrev) + ', ce mois-ci.', 'Préparer le renouvellement ou la sortie (indemnité de fin de contrat 10 %, solde de tout compte, attestation France Travail).');
+          }
+          // Renouvellements : changement de date de fin d'un mois sur l'autre pour le même contrat
+          var fins = [];
+          historique.concat([dsn]).forEach(function (h) {
+            h.etablissements.forEach(function (e) { e.salaries.forEach(function (x) {
+              if ((x.nir || nom(x)) !== (s.nir || nom(s))) return;
+              x.contrats.forEach(function (k) { if (k.debut === c.debut && k.finPrev && fins.indexOf(k.finPrev) < 0) fins.push(k.finPrev); });
+            }); });
+          });
+          if (fins.length - 1 > 2) a('rouge', 'RH', s, 'CDD renouvelé ' + (fins.length - 1) + ' fois (maximum légal : 2, sauf accord de branche).', 'Risque de requalification en CDI.');
+          else if (fins.length - 1 > 0) a('orange', 'RH', s, 'CDD renouvelé ' + (fins.length - 1) + ' fois (nouvelle fin le ' + lisible(c.finPrev) + ').', 'Vérifier l\'avenant de renouvellement signé avant le terme initial.');
+          // Succession de CDD : délai de carence
+          historique.forEach(function (h) { h.etablissements.forEach(function (e) { e.salaries.forEach(function (x) {
+            if ((x.nir || nom(x)) !== (s.nir || nom(s))) return;
+            x.contrats.forEach(function (k) {
+              if (k.debut !== c.debut && CDD.indexOf(k.nature) >= 0 && k.finPrev && d(k.finPrev) < debut && moisEntre(d(k.finPrev), debut) < 1) {
+                a('orange', 'RH', s, 'Nouveau CDD moins d\'un mois après la fin du précédent (' + lisible(k.finPrev) + ').', 'Vérifier le délai de carence (1/3 ou 1/2 de la durée du contrat précédent).');
+              }
+            });
+          }); }); });
+        }
+        // Ancienneté : anniversaire d'entrée ce mois
+        if (debut && debut.slice(4, 6) === mois.slice(4, 6) && debut.slice(0, 4) < mois.slice(0, 4)) {
+          var ans = parseInt(mois.slice(0, 4), 10) - parseInt(debut.slice(0, 4), 10);
+          a('orange', 'RH', s, ans + ' an' + (ans > 1 ? 's' : '') + ' d\'ancienneté ce mois (entrée le ' + lisible(c.debut) + ').', 'Vérifier les primes et majorations d\'ancienneté prévues par la CCN' + (apprenti ? ' et le passage à l\'année suivante d\'apprentissage (nouveau pourcentage).' : '.') + (ans % 2 === 0 ? ' Entretien professionnel à faire (tous les 2 ans' + (ans % 6 === 0 ? ', avec état des lieux récapitulatif à 6 ans' : '') + ').' : ''));
+        }
+        // Apprenti : changement de tranche d'âge le mois prochain
+        if (apprenti && s.naissance) {
+          var suivant = moisSuivant(mois);
+          var ageProchain = ageAu(s.naissance, suivant + '28');
+          if (ageProchain !== null && minApprenti(ageProchain) !== minApprenti(ageAu(s.naissance, mois + '01'))) a('orange', 'RH', s, 'Apprenti qui aura ' + ageProchain + ' ans le ' + s.naissance.slice(0, 2) + '/' + suivant.slice(4) + ' : sa rémunération minimale change.', 'Appliquer le nouveau pourcentage le mois suivant l\'anniversaire.');
+        }
+
+        // Absences et arrêts de travail (bloc S21.G00.60)
+        var anc = debut ? moisEntre(debut, mois + '01') - 1 : 0; // ancienneté en mois
+        s.arrets.forEach(function (ar) {
+          var lib = { '01': 'maladie', '02': 'maternité', '03': 'paternité', '04': 'accident du travail', '05': 'maladie professionnelle', '06': 'accident de trajet' }[ar.motif] || 'motif ' + ar.motif;
+          var dj = d(ar.dernierJour);
+          if (dj && dj.slice(0, 6) === mois) {
+            var conseil = 'Signalement d\'arrêt dans les 5 jours, attestation de salaire pour les IJSS';
+            if (ar.motif === '01') conseil += ', carence de 3 jours, ' + (anc >= 12 ? 'maintien de salaire légal (1 an d\'ancienneté atteint) ou CCN' : 'pas de maintien légal (moins d\'1 an d\'ancienneté), voir la CCN') + ', congés payés acquis pendant l\'arrêt (2 jours ouvrables par mois)';
+            if (ar.motif === '04' || ar.motif === '06') conseil += ', déclaration d\'accident sous 48 h, maintien sans carence, CP acquis sans limite pendant 1 an';
+            a('orange', 'Absences', s, 'Arrêt de travail (' + lib + ') depuis le ' + lisible(ar.dernierJour) + (ar.finPrev ? ', fin prévue le ' + lisible(ar.finPrev) : '') + '.', conseil + '.');
+          }
+          if (ar.subrogation === '01' && !ar.reprise && dj) {
+            // rien à signaler : subrogation déclarée
+          } else if (dj && ar.motif === '01' && anc >= 12 && ar.subrogation !== '01') {
+            a('orange', 'Absences', s, 'Arrêt maladie sans subrogation déclarée.', 'Vérifier que les IJSS sont bien versées au salarié et déduites du maintien de salaire.');
+          }
+          if (ar.reprise && d(ar.reprise).slice(0, 6) === mois && dj) {
+            var jours = Math.round((Date.UTC(+d(ar.reprise).slice(0, 4), +d(ar.reprise).slice(4, 6) - 1, +d(ar.reprise).slice(6)) - Date.UTC(+dj.slice(0, 4), +dj.slice(4, 6) - 1, +dj.slice(6))) / 86400000);
+            var seuil = ar.motif === '01' ? 60 : 30;
+            if (jours > seuil || ar.motif === '05' || ar.motif === '02') a('rouge', 'Absences', s, 'Reprise le ' + lisible(ar.reprise) + ' après ' + jours + ' jours d\'arrêt (' + lib + ').', 'Visite médicale de reprise obligatoire dans les 8 jours.');
+          }
+        });
+
+        // Temps de travail : heures payées, heures sup et complémentaires
+        s.versements.forEach(function (v) {
+          var hTot = v.remunerations.filter(function (r) { return ['001', '002'].indexOf(r.type) >= 0; }).reduce(function (t, r) { return Math.max(t, r.heures); }, 0);
+          var hSup = v.remunerations.filter(function (r) { return r.type === '017'; }).reduce(function (t, r) { return t + r.heures; }, 0);
+          if (hTot > 208) a('rouge', 'Temps de travail', s, hTot.toFixed(2).replace('.', ',') + ' h payées sur le mois, au-delà de 48 h par semaine en moyenne.', 'Vérifier les heures : durée maximale dépassée.');
+          if (c.modalite === '20' && c.quotite && hSup > 0) {
+            var part = hSup / c.quotite;
+            if (part > 1 / 3) a('rouge', 'Temps de travail', s, 'Temps partiel : ' + hSup.toFixed(2).replace('.', ',') + ' h complémentaires, plus du tiers de la durée du contrat.', 'Dépassement du maximum légal : risque de requalification en temps plein.');
+            else if (part > 0.1) a('orange', 'Temps de travail', s, 'Temps partiel : ' + hSup.toFixed(2).replace('.', ',') + ' h complémentaires, plus de 10 % de la durée du contrat.', 'Possible seulement si la CCN le prévoit, majoration de 25 % au-delà de 10 %.');
+          }
+          s._hSup = (s._hSup || 0) + (c.modalite === '20' ? 0 : hSup);
+        });
+        // Contingent annuel d'heures sup (cumul de l'année civile sur les DSN déposées)
+        if (c.modalite !== '20') {
+          var cumul = s._hSup || 0;
+          historique.forEach(function (h) {
+            if (h.moisAAAAMM.slice(0, 4) !== mois.slice(0, 4)) return;
+            h.etablissements.forEach(function (e) { e.salaries.forEach(function (x) {
+              if ((x.nir || nom(x)) !== (s.nir || nom(s))) return;
+              x.versements.forEach(function (v) { v.remunerations.forEach(function (r) { if (r.type === '017') cumul += r.heures; }); });
+            }); });
+          });
+          if (cumul > 220) a('rouge', 'Temps de travail', s, cumul.toFixed(2).replace('.', ',') + ' h supplémentaires depuis janvier, au-delà du contingent légal de 220 h.', 'Contrepartie obligatoire en repos (100 % au-delà du contingent dès 20 salariés, 50 % en dessous), sauf contingent CCN différent.');
+          else if (cumul > 180) a('orange', 'Temps de travail', s, cumul.toFixed(2).replace('.', ',') + ' h supplémentaires depuis janvier : contingent de 220 h bientôt atteint.', 'Surveiller les heures des prochains mois.');
+        }
+
+        // Incohérences internes au mois
+        if (c.finPrev && c.debut && d(c.finPrev) < d(c.debut)) a('rouge', 'Incohérences', s, 'Date de fin prévue (' + lisible(c.finPrev) + ') antérieure à la date de début (' + lisible(c.debut) + ').', 'Corriger les dates du contrat.');
+        if (apprenti && ageSal !== null && ageSal >= 30) a('orange', 'Incohérences', s, 'Apprenti de ' + ageSal + ' ans.', 'Au-delà de 29 ans, l\'apprentissage n\'est possible que par exception (handicap, création d\'entreprise, sportif de haut niveau...) : vérifier le motif.');
+        if (c.statutRetraite === '01' && c.pcs && !/^[23]/.test(c.pcs)) a('orange', 'Incohérences', s, 'Statut cadre pour retraite complémentaire avec un code PCS-ESE non cadre (' + c.pcs + ').', 'Aligner le statut et le code emploi.');
+        if (c.statutRetraite === '04' && /^3/.test(c.pcs || '')) a('orange', 'Incohérences', s, 'Code PCS-ESE de cadre (' + c.pcs + ') avec un statut non cadre.', 'Vérifier la classification : la prévoyance cadre à 1,50 % est obligatoire pour les cadres.');
+        if (s.fins.length && s.fins[0].date && d(s.fins[0].date) < d(c.debut || '')) a('rouge', 'Incohérences', s, 'Date de sortie antérieure à la date d\'entrée.', 'Corriger les dates.');
+
+        // Cas réels ZHE PAY : fiche salarié incomplète
+        if (!s.sexe) a('orange', 'RH', s, 'Sexe non renseigné.', 'Le déduire du NIR (1 homme, 2 femme) et le saisir.');
+        if (!s.naissance) a('orange', 'RH', s, 'Date de naissance absente.', 'La saisir depuis la pièce d\'identité.');
+        if (!s.cp) a('orange', 'RH', s, 'Adresse du salarié incomplète (code postal absent).', 'Compléter l\'adresse (DSN, attestation France Travail, courriers).');
+        if (!c.statut) a('orange', 'RH', s, 'Statut conventionnel (catégorie : ouvrier, employé, cadre...) absent.', 'Renseigner le statut et la catégorie (CPN DUC) de l\'emploi.');
+        if (!c.codeAT) a('rouge', 'Paie', s, 'Code risque accident du travail absent sur le contrat.', 'Rattacher le salarié à la section AT de l\'établissement.');
+        if (c.finPrev && c.debut && c.finPrev === c.debut && CDD.indexOf(c.nature) >= 0) a('rouge', 'RH', s, 'CDD dont la date de fin prévue est égale à la date d\'embauche (' + lisible(c.debut) + ').', 'Saisir la vraie date de fin du contrat signé.');
+        s.fins.forEach(function (f) { if (!f.motif) a('rouge', 'DSN', s, 'Fin de contrat le ' + lisible(f.date) + ' sans motif de rupture.', 'Renseigner le motif de fin (fin de CDD, démission, rupture conventionnelle...).'); });
+        if (s.adhesions >= 3) a('orange', 'Paie', s, s.adhesions + ' adhésions de prévoyance ou mutuelle déclarées pour ce salarié.', 'Vérifier qu\'une seule option santé est cochée (isolé, famille...) : plusieurs options cumulées gonflent les cotisations.');
+        // Salarié sans rémunération : sortie oubliée ou bulletin à zéro
+        var brutMois = s.versements.reduce(function (t, v) { return t + v.remunerations.filter(function (r) { return r.type === '001' || r.type === '002'; }).reduce(function (u, r) { return u + r.montant; }, 0); }, 0);
+        if (!brutMois && !s.arrets.length && !s.fins.length) a('orange', 'RH', s, 'Aucune rémunération ce mois, sans arrêt ni sortie déclarés.', 'Sortie oubliée, absence non saisie ou bulletin à zéro : vérifier et saisir la sortie si le salarié est parti.');
+        // CCN 1501 : prime annuelle conventionnelle
+        if (c.idcc === '1501' && (mois.slice(4) === '11' || mois.slice(4) === '12') && debut && moisEntre(debut, mois + '01') > 12) a('orange', 'Paie', s, 'Restauration rapide : prime annuelle conventionnelle due après 1 an d\'ancienneté.', 'Vérifier son versement au mois prévu, et qu\'elle n\'est pas versée à un salarié qui n\'y a pas droit.');
+
+        // Contrôles de paie complémentaires
+        s.versements.forEach(function (v) {
+          function rems(t) { return v.remunerations.filter(function (r) { return r.type === t; }); }
+          var hBase = rems('010').reduce(function (t, r) { return t + r.heures; }, 0);
+          var mBase = rems('010').reduce(function (t, r) { return t + r.montant; }, 0);
+          var brutV = (rems('001').concat(rems('002'))).reduce(function (t, r) { return Math.max(t, r.montant); }, 0);
+          var hBrut = (rems('001').concat(rems('002'))).reduce(function (t, r) { return Math.max(t, r.heures); }, 0);
+          var txBase = hBase ? mBase / hBase : (hBrut ? brutV / hBrut : 0);
+          // Majoration des heures sup (type 017)
+          rems('017').forEach(function (r) {
+            if (!r.heures || !r.montant || !txBase || c.modalite === '20') return;
+            var maj = r.montant / r.heures / txBase;
+            if (maj < 1.095) a('rouge', 'Paie', s, 'Heures supplémentaires payées ' + ((maj - 1) * 100).toFixed(0) + ' % au-dessus du taux de base (minimum légal 10 % par accord, 25 % sinon).', 'Appliquer la majoration et verser le rappel.'), eu((1.10 - maj) * txBase * r.heures);
+            else if (maj < 1.245) a('orange', 'Paie', s, 'Heures supplémentaires majorées de ' + ((maj - 1) * 100).toFixed(0) + ' % seulement.', 'Vérifier qu\'un accord ou la CCN prévoit ce taux (HCR : 10 % de la 36e à la 39e heure), sinon 25 %.');
+          });
+          // Réduction générale (code 018) absente ou de mauvais signe
+          if (v.cotisations.length && smic && txBase && txBase < 3 * smic) {
+            var rg = v.cotisations.filter(function (k) { return k.code === '018'; });
+            if (!rg.length) a('orange', 'Paie', s, 'Aucune réduction générale des cotisations déclarée pour un salaire inférieur à 3 SMIC.', 'Vérifier le paramétrage de la réduction générale dégressive (RGDU 2026) : c\'est de l\'argent perdu pour l\'employeur.');
+            else if (rg.some(function (k) { return k.montant > 0; })) a('orange', 'Paie', s, 'Réduction générale déclarée en montant positif.', 'La réduction se déclare en négatif, sauf régularisation : vérifier le calcul.');
+          }
+          // Indemnité compensatrice de congés payés à la sortie (prime type 020)
+          if (s.fins.length && !v.primes.some(function (p) { return p.type === '020'; })) a('orange', 'Paie', s, 'Sortie sans indemnité compensatrice de congés payés déclarée.', 'Vérifier le solde des congés acquis : s\'il reste des jours, l\'indemnité est due.');
+          // Heures payées inférieures au contrat, sans absence ni entrée/sortie
+          if (hBrut && c.quotite && hBrut < c.quotite - 0.5 && !s.arrets.length && !s.fins.length && !(debut && debut.slice(0, 6) === mois)) a('orange', 'Temps de travail', s, hBrut.toFixed(2).replace('.', ',') + ' h payées pour un contrat de ' + c.quotite.toFixed(2).replace('.', ',') + ' h, sans absence déclarée.', 'Le salaire contractuel est dû sauf absence justifiée : vérifier l\'absence ou régulariser.');
+          s._hsEuros = (s._hsEuros || 0) + rems('017').reduce(function (t, r) { return t + r.montant; }, 0);
+        });
+        // Plafond annuel d'exonération des heures sup (7 500 € net, environ 9 600 € brut)
+        var hsAnnee = s._hsEuros || 0;
+        historique.forEach(function (h) {
+          if (h.moisAAAAMM.slice(0, 4) !== mois.slice(0, 4)) return;
+          h.etablissements.forEach(function (e) { e.salaries.forEach(function (x) {
+            if ((x.nir || nom(x)) !== (s.nir || nom(s))) return;
+            x.versements.forEach(function (v) { v.remunerations.forEach(function (r) { if (r.type === '017') hsAnnee += r.montant; }); });
+          }); });
+        });
+        if (hsAnnee > 9600) a('orange', 'Paie', s, eur(hsAnnee) + ' brut d\'heures supplémentaires exonérées depuis janvier : plafond annuel de 7 500 € net probablement dépassé.', 'Réintégrer l\'excédent dans le net imposable.');
+
+        // RH : mutuelle
+        if (!s.adhesions && !apprenti && ['80', '29'].indexOf(c.nature) < 0) {
+          a('orange', 'RH', s, 'Aucune adhésion mutuelle ou prévoyance déclarée.', 'Vérifier l\'affiliation ou la dispense écrite avec son motif.');
+        }
+
+        // Paie : SMIC, minimum conventionnel, apprentis, plafond, CSG, net, PAS, cotisations
+        var pmss = valeurA(PMSS, mois, 'v');
+        var G = (typeof GrillesCCN !== 'undefined') ? GrillesCCN : (typeof require === 'function' ? require('./grilles-ccn.js') : null);
+        var ccn = G && G.GRILLES[c.idcc];
+        var mini = ccn ? G.minimum(c.idcc, mois, c.classification) : null;
+        var minCcn = mini ? mini.horaire : null;
+        s.versements.forEach(function (v) {
+          function somme(type) { return v.remunerations.filter(function (r) { return r.type === type; }).reduce(function (t, r) { return t + r.montant; }, 0); }
+          var brut = somme('001') || somme('002');
+          var base = somme('010');
+          var heures = v.remunerations.filter(function (r) { return ['001', '002', '010'].indexOf(r.type) >= 0; })
+            .reduce(function (t, r) { return Math.max(t, r.heures); }, 0);
+          var tx = heures > 0 ? (base || brut) / heures : 0;
+          if (tx && smic) {
+            var age = s.naissance ? parseInt(mois.slice(0, 4), 10) - parseInt(s.naissance.slice(4), 10) : null;
+            if (apprenti) {
+              var pct = tx / smic * 100, minPct = age !== null ? minApprenti(age) : 27;
+              if (pct < minPct - 0.5) a('rouge', 'Paie', s, 'Apprenti payé ' + pct.toFixed(1).replace('.', ',') + ' % du SMIC, sous le minimum légal de ' + minPct + ' % pour ' + age + ' ans.', 'Revoir le pourcentage (âge, année de contrat, CCN plus favorable).'), eu((minPct / 100 * smic - tx) * heures);
+            } else {
+              var plancher = Math.max(smic, minCcn || 0);
+              var source = minCcn && minCcn > smic ? 'minimum de la CCN ' + ccn.lib + ' (' + (mini.precis ? 'niveau ' + mini.niveau : 'niveau le plus bas, classification non reconnue') + (mini.auto ? ', grille du dernier texte officiel repérée automatiquement' : '') + ')' : 'SMIC';
+              if (tx < plancher - 0.005) a('rouge', 'Paie', s, 'Taux horaire brut ' + tx.toFixed(4).replace('.', ',') + ' € sous le ' + source + ' (' + plancher.toFixed(2).replace('.', ',') + ' €).', 'Relever le salaire et verser un rappel.'), eu((plancher - tx) * heures);
+            }
+          }
+          if (ccn && !c.classification) s._sansClassif = true;
+          // Plafond de la Sécurité sociale (assiette plafonnée code 02, déplafonnée code 03)
+          var plaf = v.bases['02'], deplaf = v.bases['03'];
+          if (plaf && pmss && plaf > pmss + 0.5) a('rouge', 'Paie', s, 'Assiette plafonnée ' + eur(plaf) + ' supérieure au plafond mensuel (' + eur(pmss) + ').', 'Vérifier la proratisation du plafond.');
+          if (plaf && deplaf && plaf > deplaf + 0.5) a('rouge', 'Paie', s, 'Assiette plafonnée supérieure à l\'assiette déplafonnée.', 'Recalculer les bases.');
+          // CSG : assiette (code 04) au moins égale à 98,25 % du brut
+          var csg = v.bases['04'];
+          if (csg && brut && csg < brut * 0.9825 - 1) a('orange', 'Paie', s, 'Assiette CSG ' + eur(csg) + ' inférieure à 98,25 % du brut (' + eur(brut * 0.9825) + ').', 'Vérifier l\'abattement et la réintégration de la prévoyance patronale.');
+          // Net versé supérieur au brut
+          if (v.netVerse && brut && v.netVerse > brut + 1 && !apprenti) a('orange', 'Paie', s, 'Net versé ' + eur(v.netVerse) + ' supérieur au brut ' + eur(brut) + '.', 'Vérifier les remboursements de frais et les acomptes.');
+          // PAS
+          if (v.netFiscal > 2000 && v.tauxPas === 0) a('orange', 'Paie', s, 'Taux de prélèvement à la source à 0 % pour un net imposable de ' + eur(v.netFiscal) + '.', 'Vérifier le taux transmis par la DGFiP (CRM).');
+          if (v.tauxPas && v.netFiscal && Math.abs(v.netFiscal * v.tauxPas / 100 - v.montantPas) > 1) a('rouge', 'Paie', s, 'PAS déclaré ' + eur(v.montantPas) + ' pour ' + eur(v.netFiscal * v.tauxPas / 100) + ' attendus (' + String(v.tauxPas).replace('.', ',') + ' %).', 'Recalculer le prélèvement à la source.');
+          // Cotisations individuelles : base x taux = montant
+          v.cotisations.forEach(function (k) {
+            if (k.taux && k.base && Math.abs(k.base * k.taux / 100 - Math.abs(k.montant)) > 1) a('rouge', 'Paie', s, 'Cotisation ' + k.code + ' : ' + eur(Math.abs(k.montant)) + ' pour ' + eur(k.base * k.taux / 100) + ' attendus (base ' + eur(k.base) + ' x ' + String(k.taux).replace('.', ',') + ' %).', 'Contrôler le taux ou la base dans le paramétrage.'), eu(Math.abs(k.base * k.taux / 100 - Math.abs(k.montant)));
+          });
+          v._brut = brut;
+        });
+        if (c.idcc && c.idcc !== '9999' && !ccn) s._ccnInconnue = c.idcc;
+        if (s._sansClassif) a('orange', 'RH', s, 'Classification conventionnelle absente de la DSN (niveau, échelon ou coefficient).', 'Renseigner le positionnement dans la convention : il fixe le salaire minimum.');
+      });
+
+      // URSSAF : taux des codes types (CTP) et calcul assiette x taux
+      etab.bordereaux.forEach(function (b) {
+        b.ctp.forEach(function (k) {
+          var ref = TAUX_CTP[k.code];
+          if (ref && k.taux !== null && Math.abs(k.taux - ref.taux) > 0.001) a('rouge', 'Paie', null, 'URSSAF CTP ' + k.code + ' (' + ref.lib + ') au taux de ' + String(k.taux).replace('.', ',') + ' % au lieu de ' + String(ref.taux).replace('.', ',') + ' %.', 'Corriger le taux dans le paramétrage.');
+          if (k.taux && k.assiette && Math.abs(k.assiette * k.taux / 100 - k.montant) > 1) a('rouge', 'Paie', null, 'URSSAF CTP ' + k.code + ' : ' + eur(k.montant) + ' pour ' + eur(k.assiette * k.taux / 100) + ' attendus.', 'Recalculer le bordereau.');
+        });
+        var codes = b.ctp.map(function (k) { return k.code; });
+        if (etab.effectif !== null && etab.effectif >= 50 && codes.indexOf('332') >= 0) a('rouge', 'Paie', null, 'FNAL à 0,10 % (CTP 332) alors que l\'effectif est de ' + etab.effectif + ' salariés.', 'Passer au FNAL déplafonné à 0,50 % (CTP 236).');
+        if (etab.effectif !== null && etab.effectif < 50 && codes.indexOf('236') >= 0) a('orange', 'Paie', null, 'FNAL à 0,50 % (CTP 236) pour un effectif de ' + etab.effectif + ' salariés.', 'Vérifier l\'effectif annuel moyen : 0,10 % sous 50 salariés.');
+      });
+      // Paiements aux organismes : variation de plus de 20 % par rapport au mois précédent
+      if (precedente) {
+        var ep = precedente.etablissements.filter(function (e) { return e.nic === etab.nic; })[0];
+        if (ep) etab.paiements.forEach(function (p) {
+          var avant = ep.paiements.filter(function (x) { return x.organisme === p.organisme; }).reduce(function (t, x) { return t + x.montant; }, 0);
+          if (avant > 50 && Math.abs(p.montant - avant) / avant > 0.2 && Math.abs(nbSal - ep.salaries.length) <= 1) a('orange', 'DSN', null, 'Paiement à l\'organisme ' + p.organisme + ' : ' + eur(p.montant) + ' contre ' + eur(avant) + ' le mois précédent, à effectif quasi stable.', 'Chercher la cause : option mutuelle en trop, nouveau taux, régularisation.');
+        });
+      }
+      // Taux AT différents pour un même code risque
+      var tauxParCode = {};
+      etab.salaries.forEach(function (s) { var c = s.contrats[s.contrats.length - 1] || {}; if (c.codeAT && c.tauxAT !== null) (tauxParCode[c.codeAT] = tauxParCode[c.codeAT] || {})[c.tauxAT] = true; });
+      Object.keys(tauxParCode).forEach(function (k) { var t = Object.keys(tauxParCode[k]); if (t.length > 1) a('rouge', 'Paie', null, 'Code risque AT ' + k + ' déclaré avec plusieurs taux (' + t.join(' % / ') + ' %).', 'Appliquer le taux notifié par la CARSAT (compte AT/MP sur net-entreprises).'); });
+
+      // Obligations selon l'effectif (effectif de fin de mois ; la règle légale retient l'effectif annuel moyen)
+      var eff = etab.effectif !== null ? etab.effectif : nbSal;
+      var ctps = [];
+      etab.bordereaux.forEach(function (b) { b.ctp.forEach(function (k) { ctps.push(k.code); }); });
+      var OBLIG = [
+        { seuil: 11, txt: 'CSE à mettre en place (11 salariés pendant 12 mois consécutifs) : élections ou procès-verbal de carence tous les 4 ans.' },
+        { seuil: 11, txt: 'Versement mobilité dû si l\'établissement est dans une zone qui l\'a instauré.', test: function () { return ctps.indexOf('900') < 0 && ctps.indexOf('901') < 0; } },
+        { seuil: 20, txt: 'Obligation d\'emploi de travailleurs handicapés (6 %) : déclaration OETH dans la DSN d\'avril.' },
+        { seuil: 50, txt: 'Seuil de 50 salariés : participation, règlement intérieur, index égalité femmes-hommes publié avant le 1er mars, BDESE, FNAL à 0,50 %.' }
+      ];
+      OBLIG.forEach(function (o) {
+        if (eff >= o.seuil && (!o.test || o.test())) a('orange', 'Obligations', null, 'Effectif ' + eff + ' : ' + o.txt, 'Vérifier que l\'obligation est remplie.');
+      });
+      if (eff < 50 && eff >= 45) a('orange', 'Obligations', null, 'Effectif ' + eff + ' : proche du seuil de 50 salariés.', 'Anticiper les obligations à 50 (franchissement constaté sur 5 années civiles consécutives).');
+
+      var inconnues = {};
+      etab.salaries.forEach(function (s) { if (s._ccnInconnue) inconnues[s._ccnInconnue] = true; });
+      Object.keys(inconnues).forEach(function (idcc) { a('orange', 'Paie', null, 'Minima de la CCN ' + idcc + ' pas encore dans la base : seul le SMIC est contrôlé.', 'Ajouter la grille de cette convention.'); });
+      // Veille conventions collectives (base KALI officielle) : textes de salaires plus récents que la grille de l'outil, ou à venir
+      var VE = root.VEILLE_CCN || (typeof require !== 'undefined' ? (function () { try { return require('./veille-ccn-data.js'); } catch (e) { return null; } })() : null);
+      if (VE && VE.idcc) {
+        var idccs = {}; etab.salaries.forEach(function (s) { s.contrats.forEach(function (c) { if (c.idcc && c.idcc !== '9999') idccs[c.idcc] = true; }); });
+        var fr = function (x) { return x.slice(8, 10) + '/' + x.slice(5, 7) + '/' + x.slice(0, 4); };
+        Object.keys(idccs).forEach(function (idcc) {
+          var l = (VE.idcc[idcc] || []).filter(function (x) { return /salaire|minima|minimaux|rémunération|grille|point/i.test(x.titre) && !/apprenti/i.test(x.titre); }); if (!l.length) return;
+          var GG = (typeof GrillesCCN !== 'undefined') ? GrillesCCN : (typeof require === 'function' ? require('./grilles-ccn.js') : null);
+          var gr = GG && GG.GRILLES[idcc], derGrille = gr ? gr.grilles.filter(function (x) { return !x.auto; }).reduce(function (m, x) { return x.from > m ? x.from : m; }, '') : '', autoG = gr && gr.auto;
+          var lib = gr ? gr.lib : 'IDCC ' + idcc, finM = mois.slice(0, 4) + '-' + mois.slice(4) + '-31';
+          var envig = l.filter(function (x) { return x.debut && x.debut <= finM; })[0];
+          var ext = function (x) { return (x.etat.indexOf('NON_ETEN') >= 0 ? ' Texte non étendu : il s\'impose aux entreprises adhérentes d\'une organisation patronale signataire.' : ' Texte étendu : il s\'impose à toutes les entreprises de la branche.') + (x.extrait && x.extrait.length ? ' Extrait : ' + x.extrait.slice(0, 4).join(' / ') : '') + ' Texte officiel : https://www.legifrance.gouv.fr/conv_coll/id/' + x.id; };
+          if (envig && (!derGrille || envig.debut.slice(0, 7).replace('-', '') > derGrille)) a('orange', 'Paie', null, 'Convention ' + lib + ' : nouveau texte de salaires en vigueur depuis le ' + fr(envig.debut) + ', plus récent que la grille de l\'outil (« ' + envig.titre + ' »)' + (autoG && autoG.id === envig.id ? ' : ses minima ont été lus dans le texte officiel et appliqués au contrôle des salaires.' : '.'), 'Vérifier que les salaires respectent ce texte.' + (autoG && autoG.id === envig.id ? ' Grille lue automatiquement : à rapprocher du texte en cas de doute.' : '') + ext(envig));
+          var dans3 = new Date(+mois.slice(0, 4), +mois.slice(4) + 3, 0).toISOString().slice(0, 10);
+          l.filter(function (x) { return x.debut > finM && x.debut <= dans3; }).slice(0, 1).forEach(function (x) { a('orange', 'Paie', null, 'Convention ' + lib + ' : nouvelle grille de salaires à appliquer à partir du ' + fr(x.debut) + ' (« ' + x.titre + ' »).', 'Anticiper la mise à jour des salaires et du paramétrage.' + ext(x)); });
+        });
+      }
+
+      // DSN : salariés disparus par rapport au mois précédent
+      if (precedente) {
+        var actuels = {};
+        etab.salaries.forEach(function (s) { actuels[s.nir || nom(s)] = true; });
+        precedente.etablissements.filter(function (e) { return e.nic === etab.nic; }).forEach(function (ep) {
+          ep.salaries.forEach(function (sp) {
+            var cle = sp.nir || nom(sp);
+            if (!actuels[cle] && !sp.fins.length) a('rouge', 'DSN', sp, 'Présent le mois précédent, absent ce mois, sans signalement de fin de contrat.', 'Déclarer la fin de contrat ou réintégrer le salarié.');
+            if (actuels[cle]) {
+              var cur = etab.salaries.filter(function (s) { return (s.nir || nom(s)) === cle; })[0];
+              var b1 = (sp.versements[0] || {})._brut || 0, b2 = (cur.versements[0] || {})._brut || 0;
+              if (b1 > 0 && b2 > 0 && Math.abs(b2 - b1) / b1 > 0.10) a('orange', 'Paie', cur, 'Brut ' + eur(b2) + ' contre ' + eur(b1) + ' le mois précédent (' + (b2 > b1 ? '+' : '') + Math.round((b2 - b1) / b1 * 100) + ' %).', 'Justifier l\'écart (heures, absence, prime).');
+              // Incohérences d'un mois sur l'autre
+              if (sp.fins.length) a('rouge', 'Incohérences', cur, 'Sortie déclarée le ' + lisible(sp.fins[0].date) + ' le mois précédent, mais encore présent ce mois-ci.', 'Annuler la sortie si le salarié est resté, ou retirer sa paie du mois.');
+              var cp = sp.contrats[sp.contrats.length - 1] || {}, cc = cur.contrats[cur.contrats.length - 1] || {};
+              function txBase(x) { var v = x.versements[0]; if (!v) return 0; var r = v.remunerations.filter(function (y) { return y.type === '010'; }); var h = r.reduce(function (t, y) { return t + y.heures; }, 0); return h ? r.reduce(function (t, y) { return t + y.montant; }, 0) / h : 0; }
+              var t1 = txBase(sp), t2 = txBase(cur);
+              if (t1 && t2 && Math.abs(t2 - t1) > 0.01 && cp.debut === cc.debut && Math.abs(t2 - smic) > 0.01) a('orange', 'Incohérences', cur, 'Taux horaire de base passé de ' + t1.toFixed(2) + ' € à ' + t2.toFixed(2) + ' € sans changement de contrat.', 'Vérifier l\'avenant signé (hausse) ou l\'erreur de saisie (baisse : interdite sans accord du salarié).');
+              if (cp.quotite && cc.quotite && cp.quotite !== cc.quotite && cp.debut === cc.debut) a('orange', 'Incohérences', cur, 'Durée contractuelle passée de ' + cp.quotite + ' h à ' + cc.quotite + ' h sans nouveau contrat.', 'Un changement d\'horaire demande un avenant signé.');
+              if (cp.nature && cc.nature && cp.nature !== cc.nature && cp.debut === cc.debut) a('rouge', 'Incohérences', cur, 'Nature du contrat modifiée (' + (NATURES[cp.nature] || cp.nature) + ' devenu ' + (NATURES[cc.nature] || cc.nature) + ') sans nouvelle date de début.', 'Déclarer un nouveau contrat ou corriger la nature.');
+              var v1 = sp.versements[0], v2 = cur.versements[0];
+              if (v1 && v2 && v1.tauxPas !== null && v2.tauxPas !== null && v1.tauxPas !== v2.tauxPas && Math.abs(v2.tauxPas - v1.tauxPas) >= 3) a('orange', 'Incohérences', cur, 'Taux de PAS passé de ' + String(v1.tauxPas).replace('.', ',') + ' % à ' + String(v2.tauxPas).replace('.', ',') + ' %.', 'Vérifier que le nouveau taux vient bien du dernier retour de la DGFiP.');
+              if (v1 && v2 && v1.cotisations.length && v2.cotisations.length) {
+                var codes2 = v2.cotisations.map(function (k) { return k.code; });
+                var perdus = v1.cotisations.map(function (k) { return k.code; }).filter(function (k, i, t) { return t.indexOf(k) === i && codes2.indexOf(k) < 0; });
+                if (perdus.length) a('orange', 'Incohérences', cur, 'Cotisation' + (perdus.length > 1 ? 's' : '') + ' ' + perdus.join(', ') + ' présente' + (perdus.length > 1 ? 's' : '') + ' le mois précédent, absente' + (perdus.length > 1 ? 's' : '') + ' ce mois.', 'Vérifier le paramétrage du salarié (sortie d\'un contrat de prévoyance, exonération, plafond).');
+              }
+            }
+          });
+        });
+      }
+    });
+
+    var ordre = { rouge: 0, orange: 1, vert: 2 };
+    anomalies.sort(function (x, y) { return ordre[x.niveau] - ordre[y.niveau] || x.volet.localeCompare(y.volet); });
+    var nb = { rouge: 0, orange: 0 };
+    anomalies.forEach(function (x) { nb[x.niveau]++; });
+    var salaries = dsn.etablissements.reduce(function (t, e) { return t + e.salaries.length; }, 0);
+    return { siren: dsn.siren, mois: mois, salaries: salaries, anomalies: anomalies, nb: nb,
+      statut: nb.rouge ? 'rouge' : (nb.orange ? 'orange' : 'vert') };
+  }
+
+  // Audite plusieurs fichiers : les trie par SIREN et mois, compare chaque mois au précédent.
+  function auditerFichiers(textes) {
+    var dsns = textes.map(parse).sort(function (x, y) { return (x.siren + x.moisAAAAMM).localeCompare(y.siren + y.moisAAAAMM); });
+    return dsns.map(function (dsn, i) {
+      var prec = i > 0 && dsns[i - 1].siren === dsn.siren ? dsns[i - 1] : null;
+      if (prec) auditer(prec, null); // calcule les bruts du mois précédent
+      var hist = dsns.slice(0, i).filter(function (h) { return h.siren === dsn.siren; });
+      return auditer(dsn, prec, hist);
+    });
+  }
+
+  var api = { TAUX_CTP: TAUX_CTP, PMSS: PMSS, parse: parse, auditer: auditer, auditerFichiers: auditerFichiers, SMIC: SMIC };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AuditDSN = api;
+})(this);
+</script>
+<script>/* Grilles de minima conventionnels - ZHE PAY.
+ * h = taux horaire brut, m = salaire mensuel brut pour 151,67 h. Le SMIC s'applique s'il est plus élevé.
+ * "verifie": false = valeur relevée sur une source secondaire, à confirmer sur Légifrance avant usage commercial.
+ */
+(function (root) {
+  'use strict';
+  var GRILLES = {
+    '1501': { lib: 'Restauration rapide', texte: 'Avenant n° 72 (en vigueur au 01/06/2025)', verifie: false,
+      sources: ['https://salerya.fr/conventions/restauration-rapide/', 'https://www.editions-tissot.fr/acheter-convention-collective/ccn-restauration-rapide-salaires'],
+      grilles: [{ from: '202506', niveaux: { 'I-A': { h: 0 }, 'I-B': { h: 0 }, 'II-A': { h: 0 }, 'II-B': { h: 12.45 }, 'III-A': { h: 12.82 }, 'IV-A': { h: 15.01 }, 'IV-D': { h: 17.34 } } }] },
+    '1979': { lib: 'Hôtels, cafés, restaurants (HCR)', texte: 'Avenant n° 36 du 04/06/2026, étendu, en vigueur au 01/11/2026', verifie: false,
+      sources: ['https://www.skello.io/convention-collective/grille-de-salaire-hcr-explications', 'https://payfit.com/fr/ccn/hotellerie-cafe-restaurant/grille-salaire/'],
+      grilles: [{ from: '202412', niveaux: {
+        'I-1': { h: 12.00 }, 'I-2': { h: 12.08 }, 'I-3': { h: 12.18 },
+        'II-1': { h: 12.28 }, 'II-2': { h: 12.55 }, 'II-3': { h: 13.17 },
+        'III-1': { h: 13.32 }, 'III-2': { h: 13.54 }, 'III-3': { h: 14.00 },
+        'IV-1': { h: 14.40 }, 'IV-2': { h: 14.77 }, 'IV-3': { h: 15.40 },
+        'V-1': { h: 18.43 }, 'V-2': { h: 21.78 }, 'V-3': { h: 28.12 } } }, { from: '202611', niveaux: { 'I-1': { h: 12.31 }, 'I-2': { h: 12.37 }, 'I-3': { h: 12.47 }, 'II-1': { h: 12.58 }, 'II-2': { h: 12.80 }, 'II-3': { h: 13.43 }, 'III-1': { h: 13.59 }, 'III-2': { h: 13.81 }, 'III-3': { h: 14.28 }, 'IV-1': { h: 14.69 }, 'IV-2': { h: 15.07 }, 'IV-3': { h: 15.71 }, 'V-1': { h: 18.80 }, 'V-2': { h: 22.22 }, 'V-3': { h: 28.68 } } }] },
+    '0573': { lib: 'Commerces de gros', texte: 'Accord du 17/03/2026 (au 01/03/2026)', verifie: false,
+      sources: ['https://www.juristique.org/wp-content/uploads/2026/03/accord-du-17-mars-2026-salaires-2026-commerces-de-gros.pdf'],
+      grilles: [{ from: '202503', niveaux: { 'I-1': { m: 1817.10 } } }, { from: '202603', niveaux: { 'I-1': { m: 1839.81 } } }] },
+    '2216': { lib: 'Commerce de détail et de gros à prédominance alimentaire', texte: 'Avenant n° 99 du 17/04/2026, étendu (JORF 10/07/2026), en vigueur au 01/08/2026 ; minimum mensuel garanti niveau 1 = 1 914,19 € pause comprise', verifie: false,
+      sources: ['https://salerya.fr/conventions/commerce/', 'https://www.sancy-avocats.com/commerce-de-detail/commerce-alimentaire-idcc-2216', 'https://actualites-paie.com/articles/minima-commerce-alimentaire-2216-2026'],
+      grilles: [{ from: '202608', niveaux: { 'I': { h: 12.02 } } }] },
+    '1431': { lib: 'Optique-lunetterie de détail', texte: 'Grille 2024, puis accord du 09/07/2026 étendu au 01/11/2026', verifie: false,
+      sources: ['https://www.juristique.org/conventionnel/grille-salaires-optique-lunetterie-detail-2026'],
+      grilles: [{ from: '202401', niveaux: { 'C110': { m: 1830 }, 'C130': { m: 1850 }, 'C150': { m: 1900 }, 'C180': { m: 1930 }, 'C200': { m: 2000 }, 'C350': { m: 3115 } } },
+                { from: '202611', niveaux: { 'BAS': { m: 1903 } } }] },
+    '1486': { lib: 'Bureaux d\'études techniques (Syntec)', texte: 'Accord du 26/06/2024 (en vigueur au 01/01/2025)', verifie: false,
+      sources: ['https://payfit.com/fr/ccn/syntec/grille-salaire/'],
+      grilles: [{ from: '202501', niveaux: { 'P1.1': { m: 1815 } } }] }
+    ,'3043': { lib: 'Entreprises de propreté', texte: 'Avenant n° 27 du 18/12/2025 (au 01/04/2026), étendu (JO 05/03/2026) - taux A', verifie: false,
+      sources: ['https://ressources.convention.fr/ressources-juridiques/grilles-de-salaire-convention-collective-proprete', 'https://fiche-paie.fr/convention-collective/proprete-3043/salaires-minimums'],
+      grilles: [{ from: '202604', niveaux: { 'AS1': { h: 12.52 }, 'AS2': { h: 12.57 }, 'AS3': { h: 12.64 }, 'AQS1': { h: 12.70 }, 'AQS3': { h: 12.92 }, 'ATQS1': { h: 13.17 }, 'ATQS2': { h: 13.91 }, 'ATQS3': { h: 14.95 } } }] },
+    '0843': { lib: 'Boulangerie-pâtisserie artisanale', texte: 'Avenant n° 139 du 14/01/2026, étendu le 10/04/2026', verifie: false,
+      sources: ['https://payfit.com/fr/ccn/boulangerie-patisserie/grille-de-salaire/', 'https://fiche-paie.fr/convention-collective/boulangerie-patisserie-artisanale-0843/salaires-minimums'],
+      grilles: [{ from: '202601', niveaux: { 'C155': { h: 12.41 }, 'C160': { h: 12.53 }, 'C170': { h: 12.78 }, 'C185': { h: 13.31 }, 'C240': { h: 14.59 } } }] },
+    '2596': { lib: 'Coiffure', texte: 'Avenant n° 51 du 03/12/2025 (au 01/03/2026)', verifie: false,
+      sources: ['https://salerya.fr/conventions/coiffure/', 'https://payfit.com/fr/ccn/coiffure/grille-de-salaire/'],
+      grilles: [{ from: '202603', niveaux: { 'I-1': { m: 1843 } } }] },
+    '3248': { lib: 'Métallurgie', texte: 'Barème SMH 2026 (avenant du 20/02/2026, étendu JO 06/06/2026), montants annuels / 12', verifie: false,
+      sources: ['https://www.editions-tissot.fr/actualite/droit-du-travail/salaires-metallurgie-bareme-de-lannee'],
+      grilles: [{ from: '202601', niveaux: { 'A1': { m: 21980 / 12 }, 'A2': { m: 22100 / 12 }, 'B3': { m: 22710 / 12 } } }] },
+    '1090': { lib: 'Services de l\'automobile', texte: 'Avenant n° 110 du 22/01/2026 (au 01/05/2026), étendu (JO 16/04/2026)', verifie: true,
+      sources: ['https://salerya.fr/conventions/automobile/', 'https://fiche-paie.fr/convention-collective/services-automobile-1090/salaires-minimums'],
+      grilles: [{ from: '202605', niveaux: { 'E2': { m: 1870 }, 'E3': { m: 1888 }, 'E4': { m: 1912 }, 'E5': { m: 1929 }, 'E6': { m: 1965 }, 'E7': { m: 1999 }, 'E8': { m: 2045 }, 'E9': { m: 2106 }, 'E10': { m: 2153 }, 'E11': { m: 2205 }, 'E12': { m: 2259 },
+        'E17': { m: 2241 }, 'E18': { m: 2249 }, 'E19': { m: 2255 }, 'E20': { m: 2259 }, 'E21': { m: 2324 }, 'E22': { m: 2400 }, 'E23': { m: 2541 }, 'E24': { m: 2685 }, 'E25': { m: 2831 } } }] }
+  };
+  // À ajouter (sources non concordantes au 12/12/2026) : 0016 transports routiers, 1596/1597 bâtiment ouvriers, 2216 commerce alimentaire.
+
+  function horaire(v) { return v.h !== undefined ? v.h : v.m / 151.67; }
+  // Grilles repérées automatiquement par l'agent de veille (base KALI officielle) : ajoutées si plus récentes, marquées « à confirmer »
+  (function () {
+    var VE = root.VEILLE_CCN; if (!VE && typeof require === 'function') { try { VE = require('./veille-ccn-data.js'); } catch (e) {} }
+    if (!VE || !VE.idcc) return;
+    Object.keys(GRILLES).forEach(function (idcc) {
+      var g = GRILLES[idcc], der = g.grilles[g.grilles.length - 1], cles = Object.keys(der.niveaux);
+      (VE.idcc[idcc] || []).filter(function (x) { return x.grille && x.debut; }).sort(function (a, b) { return a.debut.localeCompare(b.debut); }).forEach(function (x) {
+        var from = x.debut.slice(0, 4) + x.debut.slice(5, 7), communs = Object.keys(x.grille).filter(function (k) { return cles.indexOf(k) >= 0; }).length;
+        if (from > g.grilles[g.grilles.length - 1].from && communs >= Math.min(3, cles.length)) { g.grilles.push({ from: from, niveaux: x.grille, auto: true, texte: x.titre, id: x.id }); g.auto = { texte: x.titre, id: x.id, from: from }; }
+      });
+    });
+  })();
+  function grilleA(idcc, mois) {
+    var g = GRILLES[idcc]; if (!g) return null;
+    var r = null; g.grilles.forEach(function (x) { if (mois >= x.from) r = x; });
+    return r;
+  }
+  // Transforme un libellé de classification DSN en clé de grille (ex. "Niveau I Echelon A" -> "I-A").
+  function cle(libelle) {
+    if (!libelle) return null;
+    var t = libelle.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    var pos = t.match(/POSITION\s*(\d\.\d)/); if (pos) return 'P' + pos[1];
+    var pro = t.match(/\b(ATQS|AQS|AS|CE|MP)\s*([1-4])\b/); if (pro) return pro[1] + pro[2];
+    var cl = t.match(/\b(?:CLASSE\s*)?([A-I])\s?([1-9]|1[0-8])\b/); if (cl && !/NIVEAU/.test(t)) return cl[1] + cl[2];
+    var niv = t.match(/NIVEAU\s*([IVX]+|\d)/), ech = t.match(/ECH(?:ELON)?\s*([A-Z]|\d)\b/);
+    if (niv) {
+      var n = niv[1];
+      if (/^\d$/.test(n)) n = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'][+n] || n;
+      return n + (ech ? '-' + ech[1] : '');
+    }
+    var echSeul = t.match(/ECHELON\s*(\d{1,2})\b/); if (echSeul) return 'E' + echSeul[1];
+    var coef = t.match(/COEF\w*\s*(\d{2,3})/) || t.match(/^\s*(\d{3})\s*$/); if (coef) return 'C' + coef[1];
+    return null;
+  }
+  // Minimum horaire applicable : niveau précis si reconnu, sinon le plus bas de la grille.
+  function minimum(idcc, mois, libelle) {
+    var g = grilleA(idcc, mois); if (!g) return null;
+    var k = cle(libelle), v = k && g.niveaux[k];
+    if (v) return { horaire: horaire(v), niveau: k, precis: true, auto: !!g.auto };
+    var bas = Infinity, kb = null;
+    Object.keys(g.niveaux).forEach(function (x) { var h = horaire(g.niveaux[x]); if (h < bas) { bas = h; kb = x; } });
+    return { horaire: bas, niveau: kb, precis: false, auto: !!g.auto };
+  }
+  var api = { GRILLES: GRILLES, cle: cle, minimum: minimum };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GrillesCCN = api;
+})(this);
+</script>
+<script>
+(function () {
+  'use strict';
+  var SMIC = AuditDSN.SMIC, G = GrillesCCN.GRILLES;
+  function $(i) { return document.getElementById(i); }
+  function n(i) { var v = parseFloat(String($(i).value).replace(',', '.')); return isNaN(v) ? null : v; }
+  function e(x, d) { return x.toLocaleString('fr-FR', { minimumFractionDigits: d === undefined ? 2 : d, maximumFractionDigits: d === undefined ? 2 : d }) + ' €'; }
+  function moisDe(i) { var v = $(i).value; return v ? v.replace('-', '') : null; }
+  function smicA(m) { var r = null; SMIC.forEach(function (x) { if (m >= x.from) r = x; }); return r; }
+  function lisMois(f) { return f.slice(4) + '/' + f.slice(0, 4); }
+  function horaire(v) { return v.h || (v.m ? v.m / 151.67 : 0); }
+  function grilleA(idcc, m) { var g = null; (G[idcc].grilles || []).forEach(function (x) { if (m >= x.from) g = x; }); return g || G[idcc].grilles[0]; }
+  var auj = new Date(), mc = auj.getFullYear() + '-' + ('0' + (auj.getMonth() + 1)).slice(-2);
+  $('m-mois').value = mc; $('a-mois').value = mc;
+
+  // Onglets
+  Array.prototype.forEach.call(document.querySelectorAll('.onglets button'), function (b) {
+    b.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.onglets button'), function (x) { x.classList.toggle('actif', x === b); });
+      ['min', 'app', 'rap'].forEach(function (k) { $(k).hidden = k !== b.getAttribute('data-o'); });
+    };
+  });
+
+  // 1. Salaire minimum
+  var sel = $('m-ccn');
+  sel.innerHTML = '<option value="">Aucune ou autre (SMIC seul)</option>' + Object.keys(G).sort(function (a, b) { return G[a].lib.localeCompare(G[b].lib); }).map(function (k) { return '<option value="' + k + '">' + G[k].lib + ' (IDCC ' + k + ')</option>'; }).join('');
+  function niveaux() {
+    var k = sel.value, m = moisDe('m-mois') || mc.replace('-', '');
+    if (!k) { $('m-niv').innerHTML = '<option value="">-</option>'; $('m-niv').disabled = true; return; }
+    var g = grilleA(k, m); $('m-niv').disabled = false;
+    $('m-niv').innerHTML = Object.keys(g.niveaux).filter(function (x) { return horaire(g.niveaux[x]) > 0; }).map(function (x) { return '<option>' + x + '</option>'; }).join('');
+  }
+  function calcMin() {
+    var m = moisDe('m-mois'), s = m && smicA(m), h = n('m-h') || 151.67, k = sel.value, tx = n('m-tx');
+    if (!s) { $('m-res').innerHTML = 'Choisissez un mois de paie.'; return; }
+    var min = s.taux, src = 'SMIC au ' + lisMois(s.from) + ' : ' + e(s.taux) + ' de l\'heure', note = '';
+    if (k) {
+      var g = grilleA(k, m), v = g.niveaux[$('m-niv').value], hc = v ? horaire(v) : 0;
+      if (hc > s.taux) { min = hc; src = 'minimum de la convention ' + G[k].lib + ', niveau ' + $('m-niv').value + ' : ' + e(hc) + ' de l\'heure (le SMIC est à ' + e(s.taux) + ')'; }
+      else src += ' (le minimum de la convention, ' + e(hc) + ', est plus bas : le SMIC s\'applique)';
+      note = 'Grille : ' + G[k].texte + (G[k].verifie ? '.' : '. <span class="alerte">Valeurs à confirmer sur Légifrance.</span>') + (g.from > m ? ' <span class="alerte">Aucune grille connue pour ce mois : la plus ancienne est affichée.</span>' : '');
+    }
+    var html = '<div class="gros">' + e(min * h) + ' brut par mois</div>Pour ' + String(h).replace('.', ',') + ' h, soit ' + src + '.';
+    if (tx) html += tx + 0.005 < min ? '<p class="alerte"><b>Le taux versé est trop bas</b> : il manque ' + e(min - tx) + ' de l\'heure, soit ' + e((min - tx) * h) + ' par mois, environ ' + e((min - tx) * h * 36, 0) + ' sur 3 ans.</p>' : '<p>Le taux versé respecte le minimum.</p>';
+    $('m-res').innerHTML = html + (note ? '<p class="note">' + note + '</p>' : '');
+  }
+  sel.onchange = function () { niveaux(); calcMin(); };
+  ['m-niv', 'm-h', 'm-mois', 'm-tx'].forEach(function (i) { $(i).oninput = $(i).onchange = function () { if (i === 'm-mois') niveaux(); calcMin(); }; });
+  niveaux(); calcMin();
+
+  // 2. Apprenti (D6222-26)
+  var PCT = { 1: [27, 43, 53, 100], 2: [39, 51, 61, 100], 3: [55, 67, 78, 100] };
+  function calcApp() {
+    var age = n('a-age'), an = $('a-an').value, m = moisDe('a-mois'), s = m && smicA(m), h = n('a-h') || 151.67, ccn = n('a-ccn');
+    if (!s || age === null) { $('a-res').innerHTML = 'Renseignez l\'âge et le mois.'; return; }
+    var i = age < 18 ? 0 : age < 21 ? 1 : age < 26 ? 2 : 3, pct = PCT[an][i];
+    var base = s.taux, quoi = 'du SMIC (' + e(s.taux) + ' de l\'heure au ' + lisMois(s.from) + ')';
+    if (age >= 21 && ccn && ccn > s.taux) { base = ccn; quoi = 'du minimum de la convention (' + e(ccn) + ' de l\'heure, plus élevé que le SMIC)'; }
+    var tx = base * pct / 100;
+    $('a-res').innerHTML = '<div class="gros">' + e(tx * h) + ' brut par mois</div>' + pct + ' % ' + quoi + ', soit ' + e(tx) + ' de l\'heure pour ' + String(h).replace('.', ',') + ' h.' + (age >= 30 ? '<p class="alerte">Au-delà de 29 ans, l\'apprentissage n\'est possible que par exception (handicap, création d\'entreprise, sportif de haut niveau, suite de parcours).</p>' : '');
+  }
+  ['a-age', 'a-an', 'a-mois', 'a-ccn', 'a-h'].forEach(function (i) { $(i).oninput = $(i).onchange = calcApp; });
+  calcApp();
+
+  // 3. Rappel de salaire
+  function calcRap() {
+    var ec = n('r-ecart'), nb = n('r-nb') || 1, mo = n('r-mois'), tx = n('r-tx');
+    if (!ec || !mo) { $('r-res').innerHTML = 'Renseignez l\'écart et la durée.'; return; }
+    var mr = Math.min(mo, 36), brut = ec * nb * mr;
+    var html = '<div class="gros">' + e(brut, 0) + ' de rappel brut</div>' + e(ec) + ' × ' + nb + ' salarié' + (nb > 1 ? 's' : '') + ' × ' + mr + ' mois' + (mo > 36 ? ' (limité à 36 mois, prescription des salaires)' : '') + '.';
+    if (tx) html += '<p>Avec ' + String(tx).replace('.', ',') + ' % de cotisations patronales : <b>' + e(brut * (1 + tx / 100), 0) + '</b> de coût total pour l\'employeur.</p>';
+    html += '<p>Corrigé aujourd\'hui, l\'écart ne coûte plus que <b>' + e(ec * nb, 0) + ' par mois</b>.</p>';
+    $('r-res').innerHTML = html;
+  }
+  ['r-ecart', 'r-nb', 'r-mois', 'r-tx'].forEach(function (i) { $(i).oninput = calcRap; });
+  calcRap();
+})();
+</script>
+    <script src="script.js"></script>
+</body>
+</html>
